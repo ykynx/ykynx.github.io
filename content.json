@@ -1,0 +1,741 @@
+{
+  "version": 1,
+  "owner": {
+    "name": "Yanis"
+  },
+  "meta": {
+    "title": {
+      "en": "ACE | Yanis’s personal space",
+      "ar": "ACE | فضاء يانيس الشخصي",
+      "fr": "ACE | L’espace personnel de Yanis",
+      "de": "ACE | Der persönliche Raum von Yanis",
+      "ru": "ACE | Личное пространство Яниса",
+      "ja": "ACE | ヤニスの個人スペース",
+      "ko": "ACE | 야니스의 개인 공간",
+      "zh": "ACE | Yanis 的个人空间",
+      "tr": "ACE | Yanis’in kişisel alanı"
+    },
+    "description": {
+      "en": "ACE is the personal digital space of Yanis: who I am, my interests, current projects, goals and social accounts.",
+      "ar": "ACE هو الفضاء الرقمي الشخصي ليانيس: من أنا، اهتماماتي، مشاريعي الحالية، أهدافي وحساباتي.",
+      "fr": "ACE est l’espace numérique personnel de Yanis : qui je suis, mes passions, mes projets, mes objectifs et mes réseaux.",
+      "de": "ACE ist der persönliche digitale Raum von Yanis: wer ich bin, Interessen, aktuelle Projekte, Ziele und Accounts.",
+      "ru": "ACE — личное цифровое пространство Яниса: кто я, увлечения, текущие проекты, цели и соцсети.",
+      "ja": "ACEはヤニスの個人デジタル空間。自己紹介、興味、現在のプロジェクト、目標、SNSアカウント。",
+      "ko": "ACE는 야니스의 개인 디지털 공간입니다. 소개, 관심사, 진행 중인 프로젝트, 목표와 소셜 계정.",
+      "zh": "ACE 是 Yanis 的个人数字空间：我是谁、兴趣爱好、当前项目、目标与社交账号。",
+      "tr": "ACE, Yanis’in kişisel dijital alanı: kim olduğum, ilgi alanlarım, güncel projeler, hedefler ve hesaplar."
+    },
+    "footerLine": {
+      "en": "A personal space, made to be explored.",
+      "ar": "فضاء شخصي صُنع ليُستكشف.",
+      "fr": "Un espace personnel, fait pour être exploré.",
+      "de": "Ein persönlicher Raum zum Entdecken.",
+      "ru": "Личное пространство, созданное для исследования.",
+      "ja": "探検するための、個人的な空間。",
+      "ko": "둘러보라고 만든 개인 공간.",
+      "zh": "一个值得探索的个人空间。",
+      "tr": "Keşfedilmek için yapılmış kişisel bir alan."
+    }
+  },
+  "hero": {
+    "welcome": {
+      "en": "Welcome to my corner of the internet.",
+      "ar": "أهلاً بك في ركني الخاص على الإنترنت.",
+      "fr": "Bienvenue dans mon coin d’internet.",
+      "de": "Willkommen in meiner Ecke des Internets.",
+      "ru": "Добро пожаловать в мой уголок интернета.",
+      "ja": "ようこそ、僕のインターネットの居場所へ。",
+      "ko": "인터넷 속 나만의 공간에 오신 걸 환영해요.",
+      "zh": "欢迎来到我在互联网上的一方天地。",
+      "tr": "İnternetteki köşeme hoş geldin."
+    },
+    "intro": {
+      "en": "I’m Yanis. This is where I keep what I love, what I’m building and where I’m headed.",
+      "ar": "أنا يانيس. هنا أجمع ما أحبه، وما أبنيه، والوجهة التي أسير نحوها.",
+      "fr": "Moi, c’est Yanis. Ici, je réunis ce que j’aime, ce que je construis et là où je vais.",
+      "de": "Ich bin Yanis. Hier sammle ich, was ich liebe, woran ich baue und wohin ich will.",
+      "ru": "Я Янис. Здесь всё, что я люблю, что создаю и к чему иду.",
+      "ja": "ヤニスです。好きなもの、作っているもの、これから目指す場所をここにまとめています。",
+      "ko": "저는 야니스예요. 좋아하는 것, 만들고 있는 것, 그리고 나아가는 방향을 여기에 담았어요.",
+      "zh": "我是 Yanis。这里记录着我热爱的事物、正在打造的作品，以及我要去的方向。",
+      "tr": "Ben Yanis. Sevdiklerimi, yaptıklarımı ve gittiğim yönü burada topluyorum."
+    }
+  },
+  "aboutSite": {
+    "title": {
+      "en": "About this website",
+      "ar": "عن هذا الموقع",
+      "fr": "À propos de ce site",
+      "de": "Über diese Website",
+      "ru": "Об этом сайте",
+      "ja": "このサイトについて",
+      "ko": "이 웹사이트에 대하여",
+      "zh": "关于本站",
+      "tr": "Bu site hakkında"
+    },
+    "statement": {
+      "en": "ACE is my personal digital space. Discover who I am, what interests me, the projects I’m working on, what I’m doing right now, the goals I’m chasing and where to find me online.",
+      "ar": "ACE هو فضائي الرقمي الشخصي. اكتشف من أكون، وما الذي يثير اهتمامي، والمشاريع التي أعمل عليها، وما أقوم به حالياً، والأهداف التي أسعى إليها، وأين تجدني على الإنترنت.",
+      "fr": "ACE est mon espace numérique personnel. Découvrez qui je suis, ce qui me passionne, les projets sur lesquels je travaille, ce que je fais en ce moment, les objectifs que je poursuis et où me retrouver en ligne.",
+      "de": "ACE ist mein persönlicher digitaler Raum. Entdecke, wer ich bin, was mich interessiert, an welchen Projekten ich arbeite, was ich gerade mache, welche Ziele ich verfolge und wo du mich online findest.",
+      "ru": "ACE — это моё личное цифровое пространство. Узнайте, кто я, что мне интересно, над какими проектами я работаю, чем занят сейчас, к каким целям стремлюсь и где найти меня в сети.",
+      "ja": "ACEは僕の個人的なデジタル空間です。僕がどんな人間か、何に興味があるのか、取り組んでいるプロジェクト、今していること、追いかけている目標、そしてオンラインで会える場所を見つけてください。",
+      "ko": "ACE는 저의 개인 디지털 공간이에요. 제가 누구인지, 무엇에 관심이 있는지, 어떤 프로젝트를 하고 있는지, 지금 무엇을 하는지, 어떤 목표를 좇는지, 그리고 온라인 어디에서 만날 수 있는지 둘러보세요.",
+      "zh": "ACE 是我的个人数字空间。在这里，你可以了解我是谁、对什么感兴趣、正在做哪些项目、当下在忙什么、追逐着怎样的目标，以及在网上哪里能找到我。",
+      "tr": "ACE benim kişisel dijital alanım. Kim olduğumu, nelerle ilgilendiğimi, üzerinde çalıştığım projeleri, şu an ne yaptığımı, peşinde olduğum hedefleri ve beni internette nerede bulabileceğini keşfet."
+    }
+  },
+  "aboutMe": {
+    "title": {
+      "en": "About me",
+      "ar": "من أنا",
+      "fr": "À propos de moi",
+      "de": "Über mich",
+      "ru": "Обо мне",
+      "ja": "自己紹介",
+      "ko": "나에 대하여",
+      "zh": "关于我",
+      "tr": "Hakkımda"
+    },
+    "chapters": [
+      {
+        "title": {
+          "en": "I’m Yanis",
+          "ar": "أنا يانيس",
+          "fr": "Je suis Yanis",
+          "de": "Ich bin Yanis",
+          "ru": "Я Янис",
+          "ja": "ヤニスです",
+          "ko": "저는 야니스예요",
+          "zh": "我是 Yanis",
+          "tr": "Ben Yanis"
+        },
+        "text": {
+          "en": "I’m from Algeria, and I’m drawn to technology, programming and anything that sparks my curiosity.",
+          "ar": "أنا من الجزائر، وتشدّني التكنولوجيا والبرمجة وكل ما يوقظ فضولي.",
+          "fr": "Je viens d’Algérie, attiré par la technologie, la programmation et tout ce qui éveille ma curiosité.",
+          "de": "Ich komme aus Algerien und mich ziehen Technik, Programmieren und alles an, was meine Neugier weckt.",
+          "ru": "Я из Алжира. Меня притягивают технологии, программирование и всё, что будит любопытство.",
+          "ja": "アルジェリア出身。テクノロジーやプログラミング、そして好奇心をくすぐるものすべてに惹かれます。",
+          "ko": "알제리 출신이고, 기술과 프로그래밍, 그리고 호기심을 자극하는 모든 것에 끌려요.",
+          "zh": "我来自阿尔及利亚，被科技、编程以及一切激发好奇心的事物所吸引。",
+          "tr": "Cezayirliyim; teknoloji, programlama ve merakımı uyandıran her şey beni çekiyor."
+        },
+        "id": "who"
+      },
+      {
+        "title": {
+          "en": "Curious by nature",
+          "ar": "فضولي بطبعي",
+          "fr": "Curieux de nature",
+          "de": "Von Natur aus neugierig",
+          "ru": "Любопытный по натуре",
+          "ja": "根っからの好奇心",
+          "ko": "타고난 호기심",
+          "zh": "天生好奇",
+          "tr": "Doğuştan meraklı"
+        },
+        "text": {
+          "en": "Physics, science, computers: I like understanding how things work, and there is always more to discover.",
+          "ar": "الفيزياء والعلوم والحواسيب: أحب أن أفهم كيف تعمل الأشياء، وهناك دائماً المزيد لاكتشافه.",
+          "fr": "Physique, sciences, ordinateurs : j’aime comprendre comment les choses fonctionnent, et il reste toujours à découvrir.",
+          "de": "Physik, Wissenschaft, Computer: Ich will verstehen, wie Dinge funktionieren, und es gibt immer mehr zu entdecken.",
+          "ru": "Физика, наука, компьютеры: мне нравится понимать, как всё устроено, а открывать всегда есть что.",
+          "ja": "物理、科学、コンピューター。物事の仕組みを理解するのが好きで、発見はいつまでも尽きません。",
+          "ko": "물리, 과학, 컴퓨터. 원리를 이해하는 걸 좋아하고, 발견할 것은 언제나 남아 있어요.",
+          "zh": "物理、科学、计算机：我喜欢弄清事物的原理，而世界上总有更多值得发现。",
+          "tr": "Fizik, bilim, bilgisayarlar: Her şeyin nasıl işlediğini anlamayı seviyorum ve keşfedilecek hep daha fazlası var."
+        },
+        "id": "curious"
+      },
+      {
+        "title": {
+          "en": "Learning by building",
+          "ar": "أتعلّم بالبناء",
+          "fr": "Apprendre en construisant",
+          "de": "Lernen durchs Bauen",
+          "ru": "Учусь, создавая",
+          "ja": "作りながら学ぶ",
+          "ko": "만들면서 배우기",
+          "zh": "在创造中学习",
+          "tr": "Yaparak öğrenmek"
+        },
+        "text": {
+          "en": "I want to become a good developer. Making real things is how I get there, one project at a time.",
+          "ar": "أريد أن أصبح مطوّراً جيداً. وطريقي إلى ذلك هو صنع أشياء حقيقية، مشروعاً بعد آخر.",
+          "fr": "Je veux devenir un bon développeur. J’y arriverai en créant du concret, un projet après l’autre.",
+          "de": "Ich will ein guter Entwickler werden. Dahin komme ich, indem ich Echtes baue, Projekt für Projekt.",
+          "ru": "Я хочу стать хорошим разработчиком. Путь туда — создавать настоящее, проект за проектом.",
+          "ja": "良い開発者になりたい。本物を一つずつ作ることが、そこへの道です。",
+          "ko": "좋은 개발자가 되고 싶어요. 프로젝트를 하나씩, 실제로 만들어 보며 다가가고 있어요.",
+          "zh": "我想成为一名优秀的开发者。通往那里的路，就是一个项目接一个项目地做出真东西。",
+          "tr": "İyi bir geliştirici olmak istiyorum. Oraya gerçek şeyler üreterek, her seferinde bir projeyle varacağım."
+        },
+        "id": "building"
+      },
+      {
+        "title": {
+          "en": "Beyond the screen",
+          "ar": "ما وراء الشاشة",
+          "fr": "Au-delà de l’écran",
+          "de": "Jenseits des Bildschirms",
+          "ru": "За пределами экрана",
+          "ja": "画面の外で",
+          "ko": "화면 너머",
+          "zh": "屏幕之外",
+          "tr": "Ekranın ötesinde"
+        },
+        "text": {
+          "en": "Music, basketball and sport, and a wish to travel and see as much of the world as I can.",
+          "ar": "الموسيقى وكرة السلة والرياضة، ورغبة في السفر ورؤية أكبر قدر ممكن من العالم.",
+          "fr": "La musique, le basket et le sport, et l’envie de voyager pour voir le plus de monde possible.",
+          "de": "Musik, Basketball und Sport, dazu der Wunsch zu reisen und so viel von der Welt zu sehen wie möglich.",
+          "ru": "Музыка, баскетбол и спорт, а ещё желание путешествовать и увидеть как можно больше мира.",
+          "ja": "音楽、バスケットボールやスポーツ。そして旅をして、できるだけ広い世界を見たいという思い。",
+          "ko": "음악, 농구와 스포츠, 그리고 여행하며 가능한 한 넓은 세상을 보고 싶은 마음.",
+          "zh": "音乐、篮球与运动，还有去旅行、尽可能多看看这个世界的愿望。",
+          "tr": "Müzik, basketbol ve spor; bir de seyahat edip dünyayı olabildiğince görme isteği."
+        },
+        "id": "beyond"
+      }
+    ]
+  },
+  "interests": {
+    "title": {
+      "en": "What I’m into",
+      "ar": "ما أهتم به",
+      "fr": "Ce qui me passionne",
+      "de": "Was mich begeistert",
+      "ru": "Чем я увлекаюсь",
+      "ja": "夢中になっていること",
+      "ko": "내가 빠져 있는 것들",
+      "zh": "我的热爱",
+      "tr": "İlgi alanlarım"
+    },
+    "intro": {
+      "en": "Interests, passions and skills I enjoy growing.",
+      "ar": "اهتمامات وشغف ومهارات أستمتع بتنميتها.",
+      "fr": "Des centres d’intérêt, des passions et des compétences que j’aime faire grandir.",
+      "de": "Interessen, Leidenschaften und Fähigkeiten, die ich gern weiterentwickle.",
+      "ru": "Интересы, увлечения и навыки, которые мне нравится развивать.",
+      "ja": "興味、情熱、そして伸ばしていくのが楽しいスキル。",
+      "ko": "키워 가는 것이 즐거운 관심사와 열정, 그리고 기술.",
+      "zh": "那些我乐于不断培养的兴趣、热情与技能。",
+      "tr": "Geliştirmekten keyif aldığım ilgi alanları, tutkular ve beceriler."
+    },
+    "items": [
+      {
+        "icon": "code",
+        "size": "wide",
+        "title": {
+          "en": "Programming and software",
+          "ar": "البرمجة وتطوير البرمجيات",
+          "fr": "Programmation et logiciels",
+          "de": "Programmierung und Software",
+          "ru": "Программирование и софт",
+          "ja": "プログラミングとソフトウェア",
+          "ko": "프로그래밍과 소프트웨어",
+          "zh": "编程与软件开发",
+          "tr": "Programlama ve yazılım"
+        },
+        "text": {
+          "en": "Writing code, solving problems and learning how software is really made.",
+          "ar": "كتابة الشيفرة وحلّ المشكلات وتعلّم كيف تُصنع البرمجيات فعلاً.",
+          "fr": "Écrire du code, résoudre des problèmes et apprendre comment un logiciel se fabrique vraiment.",
+          "de": "Code schreiben, Probleme lösen und lernen, wie Software wirklich entsteht.",
+          "ru": "Писать код, решать задачи и разбираться, как на самом деле создаются программы.",
+          "ja": "コードを書き、問題を解き、ソフトウェアが実際にどう作られるのかを学ぶこと。",
+          "ko": "코드를 쓰고, 문제를 풀고, 소프트웨어가 실제로 어떻게 만들어지는지 배우기.",
+          "zh": "写代码、解决问题，学习软件究竟是如何做出来的。",
+          "tr": "Kod yazmak, sorun çözmek ve yazılımın gerçekte nasıl yapıldığını öğrenmek."
+        },
+        "id": "programming"
+      },
+      {
+        "icon": "cpu",
+        "size": "regular",
+        "title": {
+          "en": "Technology and computers",
+          "ar": "التكنولوجيا والحواسيب",
+          "fr": "Technologie et ordinateurs",
+          "de": "Technik und Computer",
+          "ru": "Технологии и компьютеры",
+          "ja": "テクノロジーとコンピューター",
+          "ko": "기술과 컴퓨터",
+          "zh": "科技与电脑",
+          "tr": "Teknoloji ve bilgisayarlar"
+        },
+        "text": {
+          "en": "Hardware, software and the new ideas that change how we live.",
+          "ar": "العتاد والبرامج والأفكار الجديدة التي تغيّر طريقة عيشنا.",
+          "fr": "Le matériel, les logiciels et les idées nouvelles qui changent nos vies.",
+          "de": "Hardware, Software und neue Ideen, die unseren Alltag verändern.",
+          "ru": "Железо, программы и новые идеи, которые меняют нашу жизнь.",
+          "ja": "ハードウェア、ソフトウェア、そして暮らしを変える新しいアイデア。",
+          "ko": "하드웨어와 소프트웨어, 그리고 삶을 바꾸는 새로운 아이디어.",
+          "zh": "硬件、软件，以及改变生活方式的新想法。",
+          "tr": "Donanım, yazılım ve yaşamımızı değiştiren yeni fikirler."
+        },
+        "id": "technology"
+      },
+      {
+        "icon": "gamepad",
+        "size": "regular",
+        "title": {
+          "en": "Gaming",
+          "ar": "ألعاب الفيديو",
+          "fr": "Jeux vidéo",
+          "de": "Gaming",
+          "ru": "Игры",
+          "ja": "ゲーム",
+          "ko": "게임",
+          "zh": "游戏",
+          "tr": "Oyun"
+        },
+        "text": {
+          "en": "Worlds to explore, challenges to beat and good moments with others.",
+          "ar": "عوالم للاستكشاف، وتحديات للتغلّب عليها، ولحظات جميلة مع الآخرين.",
+          "fr": "Des mondes à explorer, des défis à relever et de bons moments à partager.",
+          "de": "Welten zum Erkunden, Herausforderungen zum Meistern und gute Momente mit anderen.",
+          "ru": "Миры для исследования, испытания для побед и хорошие моменты в компании.",
+          "ja": "探検する世界、乗り越える挑戦、そして仲間との楽しい時間。",
+          "ko": "탐험할 세계, 이겨 낼 도전, 그리고 함께하는 즐거운 순간.",
+          "zh": "可以探索的世界、等待攻克的挑战，以及与人共享的好时光。",
+          "tr": "Keşfedilecek dünyalar, aşılacak zorluklar ve başkalarıyla güzel anlar."
+        },
+        "id": "gaming"
+      },
+      {
+        "icon": "design",
+        "size": "wide",
+        "title": {
+          "en": "Web design and creativity",
+          "ar": "تصميم الويب والإبداع",
+          "fr": "Web design et créativité",
+          "de": "Webdesign und Kreativität",
+          "ru": "Веб-дизайн и творчество",
+          "ja": "ウェブデザインと創作",
+          "ko": "웹 디자인과 창작",
+          "zh": "网页设计与创意",
+          "tr": "Web tasarımı ve yaratıcılık"
+        },
+        "text": {
+          "en": "Shaping pages and visuals that feel alive and personal.",
+          "ar": "تشكيل صفحات وتصاميم بصرية نابضة بالحياة وذات طابع شخصي.",
+          "fr": "Façonner des pages et des visuels vivants et personnels.",
+          "de": "Seiten und Visuals gestalten, die lebendig und persönlich wirken.",
+          "ru": "Создавать страницы и визуальные образы, живые и со своим характером.",
+          "ja": "生き生きとして自分らしい、ページとビジュアルを形にすること。",
+          "ko": "살아 있는 듯하고 개성 있는 페이지와 비주얼 만들기.",
+          "zh": "打造鲜活、有个人气质的页面与视觉作品。",
+          "tr": "Canlı ve kişisel hissettiren sayfalar ve görseller tasarlamak."
+        },
+        "id": "design"
+      },
+      {
+        "icon": "music",
+        "size": "wide",
+        "title": {
+          "en": "Music",
+          "ar": "الموسيقى",
+          "fr": "Musique",
+          "de": "Musik",
+          "ru": "Музыка",
+          "ja": "音楽",
+          "ko": "음악",
+          "zh": "音乐",
+          "tr": "Müzik"
+        },
+        "text": {
+          "en": "A soundtrack for focusing, unwinding and everything in between.",
+          "ar": "ألحان ترافقني في التركيز والاسترخاء وكل ما بينهما.",
+          "fr": "Une bande-son pour se concentrer, décompresser et tout le reste.",
+          "de": "Der Soundtrack zum Konzentrieren, Abschalten und für alles dazwischen.",
+          "ru": "Саундтрек для работы, отдыха и всего, что между ними.",
+          "ja": "集中するときも、くつろぐときも、そのあいだの時間にも寄り添う音。",
+          "ko": "집중할 때도, 쉴 때도, 그 사이의 모든 순간에도 함께하는 사운드트랙.",
+          "zh": "专注时、放松时，以及其间每一刻的配乐。",
+          "tr": "Odaklanırken, dinlenirken ve aradaki her an için bir fon müziği."
+        },
+        "id": "music"
+      },
+      {
+        "icon": "learn",
+        "size": "regular",
+        "title": {
+          "en": "Learning and discovery",
+          "ar": "التعلّم والاكتشاف",
+          "fr": "Apprendre et découvrir",
+          "de": "Lernen und Entdecken",
+          "ru": "Учёба и открытия",
+          "ja": "学びと発見",
+          "ko": "배움과 발견",
+          "zh": "学习与探索",
+          "tr": "Öğrenme ve keşif"
+        },
+        "text": {
+          "en": "Physics, science and just about anything I haven’t understood yet.",
+          "ar": "الفيزياء والعلوم وتقريباً كل ما لم أفهمه بعد.",
+          "fr": "La physique, les sciences et à peu près tout ce que je n’ai pas encore compris.",
+          "de": "Physik, Wissenschaft und so ziemlich alles, was ich noch nicht verstanden habe.",
+          "ru": "Физика, наука и почти всё, чего я пока не понял.",
+          "ja": "物理や科学、そしてまだ理解できていないほとんどすべてのこと。",
+          "ko": "물리와 과학, 그리고 아직 이해하지 못한 거의 모든 것.",
+          "zh": "物理、科学，以及几乎所有我还没弄懂的东西。",
+          "tr": "Fizik, bilim ve henüz anlamadığım hemen her şey."
+        },
+        "id": "learning"
+      },
+      {
+        "icon": "sport",
+        "size": "regular",
+        "title": {
+          "en": "Basketball and sport",
+          "ar": "كرة السلة والرياضة",
+          "fr": "Basket et sport",
+          "de": "Basketball und Sport",
+          "ru": "Баскетбол и спорт",
+          "ja": "バスケとスポーツ",
+          "ko": "농구와 스포츠",
+          "zh": "篮球与运动",
+          "tr": "Basketbol ve spor"
+        },
+        "text": {
+          "en": "Movement, energy and love of the game.",
+          "ar": "حركة وطاقة وحبّ للّعبة.",
+          "fr": "Le mouvement, l’énergie et l’amour du jeu.",
+          "de": "Bewegung, Energie und Liebe zum Spiel.",
+          "ru": "Движение, энергия и любовь к игре.",
+          "ja": "体を動かすこと、エネルギー、そして競技への愛。",
+          "ko": "움직임과 에너지, 그리고 경기를 향한 애정.",
+          "zh": "奔跑、活力，以及对比赛的热爱。",
+          "tr": "Hareket, enerji ve oyun sevgisi."
+        },
+        "id": "sport"
+      },
+      {
+        "icon": "travel",
+        "size": "wide",
+        "title": {
+          "en": "Travel",
+          "ar": "السفر",
+          "fr": "Voyage",
+          "de": "Reisen",
+          "ru": "Путешествия",
+          "ja": "旅",
+          "ko": "여행",
+          "zh": "旅行",
+          "tr": "Seyahat"
+        },
+        "text": {
+          "en": "New countries, new streets and new ways of seeing things.",
+          "ar": "بلدان جديدة وشوارع جديدة وطرق جديدة لرؤية الأشياء.",
+          "fr": "De nouveaux pays, de nouvelles rues et de nouvelles façons de voir.",
+          "de": "Neue Länder, neue Straßen und neue Blickwinkel.",
+          "ru": "Новые страны, новые улицы и новый взгляд на вещи.",
+          "ja": "新しい国、新しい街角、そして新しいものの見方。",
+          "ko": "새로운 나라, 새로운 거리, 그리고 새로운 시선.",
+          "zh": "新的国度、新的街道，以及看待事物的新方式。",
+          "tr": "Yeni ülkeler, yeni sokaklar ve yeni bakış açıları."
+        },
+        "id": "travel"
+      }
+    ]
+  },
+  "spade": {
+    "title": {
+      "en": "The Ace of Spades",
+      "ar": "آس البستوني",
+      "fr": "L’As de pique",
+      "de": "Das Pik-Ass",
+      "ru": "Туз пик",
+      "ja": "スペードのエース",
+      "ko": "스페이드 에이스",
+      "zh": "黑桃A",
+      "tr": "Maça Ası"
+    },
+    "line": {
+      "en": "The strongest card in many games, and the mark of this place.",
+      "ar": "أقوى ورقة في كثير من الألعاب، وعلامة هذا المكان.",
+      "fr": "La carte la plus forte dans bien des jeux, et la marque de ce lieu.",
+      "de": "In vielen Spielen die stärkste Karte, und das Zeichen dieses Ortes.",
+      "ru": "Во многих играх это старшая карта. А здесь — знак этого места.",
+      "ja": "多くのゲームで最強のカード。そして、この場所のしるし。",
+      "ko": "많은 게임에서 가장 강한 카드, 그리고 이곳의 상징.",
+      "zh": "在许多牌戏中它是最大的一张，也是这里的印记。",
+      "tr": "Pek çok oyunda en güçlü kart ve bu yerin simgesi."
+    },
+    "closing": {
+      "en": "Whatever the hand, play it with fire.",
+      "ar": "مهما كانت أوراقك، العبها بشغف متّقد.",
+      "fr": "Quelle que soit la main, jouez-la avec feu.",
+      "de": "Egal, welches Blatt: Spiel es mit Feuer.",
+      "ru": "Какие бы ни выпали карты, играй с огнём в сердце.",
+      "ja": "どんな手札でも、炎を込めて勝負する。",
+      "ko": "어떤 패를 쥐든, 불꽃처럼 승부하기.",
+      "zh": "无论拿到什么牌，都带着火焰去打。",
+      "tr": "Elin ne olursa olsun, ateşle oyna."
+    }
+  },
+  "projects": {
+    "title": {
+      "en": "What I’m working on",
+      "ar": "ما أعمل عليه حالياً",
+      "fr": "Sur quoi je travaille",
+      "de": "Woran ich arbeite",
+      "ru": "Над чем я работаю",
+      "ja": "今、取り組んでいること",
+      "ko": "지금 하고 있는 일",
+      "zh": "我正在做什么",
+      "tr": "Üzerinde çalıştıklarım"
+    },
+    "intro": {
+      "en": "My current focus. This list grows as projects do.",
+      "ar": "تركيزي الحالي. تكبر هذه القائمة مع كل مشروع جديد.",
+      "fr": "Ma priorité du moment. La liste grandira avec les projets.",
+      "de": "Mein aktueller Fokus. Die Liste wächst mit den Projekten.",
+      "ru": "Мой текущий фокус. Список растёт вместе с проектами.",
+      "ja": "現在の注力分野。プロジェクトが増えるたびに、このリストも育ちます。",
+      "ko": "지금 집중하고 있는 것. 프로젝트가 늘면 이 목록도 자라요.",
+      "zh": "我目前的重心。随着项目增多，这份清单也会成长。",
+      "tr": "Şu anki odağım. Projeler arttıkça bu liste de büyüyecek."
+    },
+    "items": [
+      {
+        "name": {
+          "en": "ACE, my personal website",
+          "ar": "ACE، موقعي الشخصي",
+          "fr": "ACE, mon site personnel",
+          "de": "ACE, meine persönliche Website",
+          "ru": "ACE, мой личный сайт",
+          "ja": "ACE（個人サイト）",
+          "ko": "ACE, 나의 개인 웹사이트",
+          "zh": "ACE：我的个人网站",
+          "tr": "ACE, kişisel web sitem"
+        },
+        "description": {
+          "en": "The site you’re on: a cinematic home for my story, interests, projects and accounts, in nine languages.",
+          "ar": "الموقع الذي تتصفّحه الآن: بيت سينمائي لقصتي واهتماماتي ومشاريعي وحساباتي، بتسع لغات.",
+          "fr": "Le site que vous visitez : un lieu cinématographique pour mon histoire, mes passions, mes projets et mes comptes, en neuf langues.",
+          "de": "Die Seite, auf der du gerade bist: ein filmisches Zuhause für meine Geschichte, Interessen, Projekte und Accounts in neun Sprachen.",
+          "ru": "Сайт, на котором вы сейчас: кинематографичный дом для моей истории, увлечений, проектов и аккаунтов на девяти языках.",
+          "ja": "今ご覧のサイトです。僕のストーリー、興味、プロジェクト、アカウントを9言語で届ける、映画のようなホーム。",
+          "ko": "지금 보고 있는 이 사이트예요. 나의 이야기, 관심사, 프로젝트, 계정을 9개 언어로 담은 영화 같은 보금자리.",
+          "zh": "你正在浏览的这个网站：以电影质感呈现我的故事、兴趣、项目与账号，支持九种语言。",
+          "tr": "Şu an gezdiğin site: hikâyem, ilgi alanlarım, projelerim ve hesaplarım için dokuz dilde sinematik bir yuva."
+        },
+        "status": "in-progress",
+        "tech": [
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "GSAP",
+          "Three.js"
+        ],
+        "id": "ace-website"
+      }
+    ]
+  },
+  "goals": {
+    "title": {
+      "en": "Where I’m headed",
+      "ar": "إلى أين أتّجه",
+      "fr": "Là où je vais",
+      "de": "Wohin ich will",
+      "ru": "Куда я иду",
+      "ja": "これから向かう場所",
+      "ko": "내가 향하는 곳",
+      "zh": "我要去的远方",
+      "tr": "Gittiğim yön"
+    },
+    "intro": {
+      "en": "Dreams I’m working toward. No deadlines, just direction.",
+      "ar": "أحلام أسعى نحوها. بلا مواعيد نهائية، فقط اتجاه واضح.",
+      "fr": "Des rêves vers lesquels j’avance. Pas d’échéances, juste un cap.",
+      "de": "Träume, auf die ich hinarbeite. Keine Fristen, nur eine Richtung.",
+      "ru": "Мечты, к которым я иду. Без сроков, только направление.",
+      "ja": "目指している夢。締め切りはなく、あるのは方向だけ。",
+      "ko": "향해 가고 있는 꿈들. 마감일은 없고, 방향만 있어요.",
+      "zh": "我正在奔赴的梦想。没有期限，只有方向。",
+      "tr": "Peşinden gittiğim hayaller. Son tarih yok, yalnızca yön var."
+    },
+    "closing": {
+      "en": "The best card is still to be played.",
+      "ar": "أفضل ورقة لم تُلعب بعد.",
+      "fr": "La meilleure carte reste à jouer.",
+      "de": "Die beste Karte ist noch nicht ausgespielt.",
+      "ru": "Лучшая карта ещё не разыграна.",
+      "ja": "最高の切り札は、まだこれから。",
+      "ko": "최고의 카드는 아직 꺼내지 않았어요.",
+      "zh": "最好的那张牌，还没打出。",
+      "tr": "En iyi kart henüz oynanmadı."
+    },
+    "items": [
+      {
+        "title": {
+          "en": "Become a good developer",
+          "ar": "أن أصبح مطوّراً جيداً",
+          "fr": "Devenir un bon développeur",
+          "de": "Ein guter Entwickler werden",
+          "ru": "Стать хорошим разработчиком",
+          "ja": "良い開発者になる",
+          "ko": "좋은 개발자 되기",
+          "zh": "成为优秀的开发者",
+          "tr": "İyi bir geliştirici olmak"
+        },
+        "text": {
+          "en": "Keep studying and practising until the things I imagine are things I can build.",
+          "ar": "أواصل الدراسة والتمرّن حتى يصبح كل ما أتخيّله شيئاً أستطيع بناءه.",
+          "fr": "Étudier et pratiquer jusqu’à pouvoir construire tout ce que j’imagine.",
+          "de": "Weiter lernen und üben, bis ich bauen kann, was ich mir vorstelle.",
+          "ru": "Учиться и практиковаться, пока всё задуманное не станет тем, что я могу построить.",
+          "ja": "思い描いたものを自分の手で作れるようになるまで、学び、練習し続ける。",
+          "ko": "상상한 것을 직접 만들 수 있을 때까지 꾸준히 공부하고 연습하기.",
+          "zh": "持续学习与练习，直到想象中的东西都能亲手做出来。",
+          "tr": "Hayal ettiklerimi yapabilir hâle gelene dek çalışmayı ve pratik yapmayı sürdürmek."
+        },
+        "id": "developer"
+      },
+      {
+        "title": {
+          "en": "Build successful projects",
+          "ar": "بناء مشاريع ناجحة",
+          "fr": "Créer des projets qui réussissent",
+          "de": "Erfolgreiche Projekte aufbauen",
+          "ru": "Создавать успешные проекты",
+          "ja": "成功するプロジェクトを作る",
+          "ko": "성공적인 프로젝트 만들기",
+          "zh": "打造成功的项目",
+          "tr": "Başarılı projeler üretmek"
+        },
+        "text": {
+          "en": "Turn ideas into things people actually enjoy using.",
+          "ar": "تحويل الأفكار إلى أشياء يستمتع الناس فعلاً باستخدامها.",
+          "fr": "Transformer des idées en choses que les gens aiment vraiment utiliser.",
+          "de": "Aus Ideen Dinge machen, die Menschen wirklich gern nutzen.",
+          "ru": "Превращать идеи в вещи, которыми людям приятно пользоваться.",
+          "ja": "アイデアを、人が本当に使いたくなるものに変える。",
+          "ko": "아이디어를 사람들이 정말 즐겨 쓰는 것으로 바꾸기.",
+          "zh": "把想法变成人们真正喜欢使用的东西。",
+          "tr": "Fikirleri, insanların gerçekten keyifle kullandığı şeylere dönüştürmek."
+        },
+        "id": "projects"
+      },
+      {
+        "title": {
+          "en": "Never stop improving",
+          "ar": "ألّا أتوقف عن التطوّر",
+          "fr": "Ne jamais cesser de progresser",
+          "de": "Nie aufhören, besser zu werden",
+          "ru": "Не переставать расти",
+          "ja": "成長を止めない",
+          "ko": "멈추지 않고 성장하기",
+          "zh": "永不停止进步",
+          "tr": "Gelişmeyi hiç bırakmamak"
+        },
+        "text": {
+          "en": "Be a little better than yesterday, in my skills and as a person.",
+          "ar": "أن أكون أفضل قليلاً من الأمس، في مهاراتي وفي شخصي.",
+          "fr": "Être un peu meilleur qu’hier, dans mes compétences comme en tant que personne.",
+          "de": "Ein bisschen besser sein als gestern, im Können und als Mensch.",
+          "ru": "Быть чуть лучше, чем вчера, — и в навыках, и как человек.",
+          "ja": "スキルも人としても、昨日より少しだけ良くなる。",
+          "ko": "실력도 사람됨도 어제보다 조금 더 나아지기.",
+          "zh": "无论技能还是为人，都比昨天好一点。",
+          "tr": "Becerilerimde ve insan olarak dünden biraz daha iyi olmak."
+        },
+        "id": "improve"
+      }
+    ]
+  },
+  "socials": {
+    "title": {
+      "en": "Find me online",
+      "ar": "تجدني على الإنترنت",
+      "fr": "Retrouvez-moi en ligne",
+      "de": "Finde mich online",
+      "ru": "Я в сети",
+      "ja": "オンラインで会う",
+      "ko": "온라인에서 만나요",
+      "zh": "在网上找到我",
+      "tr": "Beni internette bul"
+    },
+    "intro": {
+      "en": "Pick a platform and say hello.",
+      "ar": "اختر منصّة وألقِ التحية.",
+      "fr": "Choisissez une plateforme et venez dire bonjour.",
+      "de": "Such dir eine Plattform aus und sag Hallo.",
+      "ru": "Выбирайте площадку и заходите поздороваться.",
+      "ja": "好きなプラットフォームから、気軽に声をかけてください。",
+      "ko": "원하는 플랫폼을 골라 인사해 주세요.",
+      "zh": "挑一个平台，来打个招呼吧。",
+      "tr": "Bir platform seç ve merhaba de."
+    },
+    "items": [
+      {
+        "platform": "instagram",
+        "name": "Instagram",
+        "handle": "@1.asce_",
+        "url": "https://instagram.com/1.asce_",
+        "action": "follow",
+        "id": "instagram"
+      },
+      {
+        "platform": "tiktok",
+        "name": "TikTok",
+        "handle": "@xvyazzz",
+        "url": "https://tiktok.com/@xvyazzz",
+        "action": "follow",
+        "id": "tiktok"
+      },
+      {
+        "platform": "discord",
+        "name": "Discord",
+        "handle": "discord.gg/9JwmfhtdpB",
+        "url": "https://discord.gg/9JwmfhtdpB",
+        "action": "join",
+        "id": "discord"
+      },
+      {
+        "platform": "youtube",
+        "name": "YouTube",
+        "handle": "@xvyaz",
+        "url": "https://youtube.com/@xvyaz",
+        "action": "channel",
+        "id": "youtube"
+      },
+      {
+        "platform": "twitch",
+        "name": "Twitch",
+        "handle": "y7kace",
+        "url": "https://twitch.tv/y7kace",
+        "action": "channel",
+        "id": "twitch"
+      },
+      {
+        "platform": "github",
+        "name": "GitHub",
+        "handle": "ykynx",
+        "url": "https://github.com/ykynx",
+        "action": "profile",
+        "id": "github"
+      }
+    ]
+  },
+  "settings": {
+    "defaultLang": "en",
+    "languages": [
+      "en",
+      "ar",
+      "fr",
+      "de",
+      "ru",
+      "ja",
+      "ko",
+      "zh",
+      "tr"
+    ],
+    "hiddenSections": []
+  }
+}
