@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { RedirectTo } from "@/components/admin/RedirectTo";
 
 export default function ContentIndexPage() {
-  redirect("/admin/content/journal");
+  return <RedirectTo href="/admin/content/journal" label="Journal" />;
 }

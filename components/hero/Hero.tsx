@@ -17,6 +17,15 @@ export function Hero({ settings, socials }: { settings: SiteSettings; socials: S
   const reducedMotion = useReducedMotion() ?? false;
   const [first, last] = nameLines(settings.ownerName);
   const ease = [0.22, 1, 0.36, 1] as const;
+  const exploreHref = settings.sections.projects
+    ? "/projects"
+    : settings.sections.about
+      ? "/about"
+      : settings.sections.creative
+        ? "/creative"
+        : settings.sections.journal
+          ? "/journal"
+          : "#discover";
 
   const enter = (delay: number) =>
     reducedMotion
@@ -70,7 +79,7 @@ export function Hero({ settings, socials }: { settings: SiteSettings; socials: S
             {...enter(0.62)}
             className="pointer-events-auto mt-9 flex flex-wrap items-center gap-3"
           >
-            <Link href="/projects" className="btn btn-primary">
+            <Link href={exploreHref} className="btn btn-primary">
               {settings.exploreLabel || "Explore"}
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>

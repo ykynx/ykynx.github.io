@@ -87,7 +87,8 @@ export function SecurityClient() {
       const tokenPart = session?.access_token?.split(".")[1];
       if (!tokenPart) return null;
       const normalized = tokenPart.replace(/-/g, "+").replace(/_/g, "/");
-      const payload = JSON.parse(atob(normalized)) as { iat?: number };
+      const padded = normalized.padEnd(normalized.length + ((4 - (normalized.length % 4)) % 4), "=");
+      const payload = JSON.parse(atob(padded)) as { iat?: number };
       return typeof payload.iat === "number" ? payload.iat * 1000 : null;
     } catch {
       return null;

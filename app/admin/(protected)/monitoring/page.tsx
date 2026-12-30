@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { RedirectTo } from "@/components/admin/RedirectTo";
 
 export default function MonitoringIndexPage() {
-  redirect("/admin/monitoring/performance");
+  return <RedirectTo href="/admin/monitoring/performance" label="Performance" />;
 }
