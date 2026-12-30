@@ -21,7 +21,7 @@ insert into public.site_settings (id, data)
 values (
   1,
   $json${
-    "ownerName": "Your Name",
+    "ownerName": "Yanis",
     "siteTitle": "Personal Universe",
     "siteUrl": "https://ykynx.github.io",
     "metaDescription": "A personal digital universe: selected work, experiments, writing and a living portrait, written and shaped by its owner.",

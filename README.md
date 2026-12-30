@@ -78,7 +78,7 @@ The repository is a GitHub user site (`ykynx.github.io`), so it is served from t
 
 Open https://ykynx.github.io/admin/login and sign in with the Supabase Auth user created above. No default or hard-coded credentials exist.
 
-On the first visit, go to **Content → Personal info** and replace the placeholder name `Your Name` with the real owner name. The wordmark, hero title and metadata are generated from that name.
+The seeded owner name is **Yanis**, the supplied real name. You can change it at any time in **Content → Personal info**; the wordmark, hero title and metadata are generated from that field.
 
 ## Publishing model
 
