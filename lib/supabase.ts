@@ -54,6 +54,6 @@ export function getSupabaseBuildClient(): SupabaseClient | null {
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://ykynx.github.io"
-).replace(/\\/+$/, "");
+).replace(/\/+$/, "");
 
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
