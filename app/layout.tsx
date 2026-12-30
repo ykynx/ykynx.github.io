@@ -49,6 +49,9 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: settings.metaDescription,
     applicationName: settings.siteTitle,
+    verification: {
+      google: "MsZRulqQnIL-nvV3QgzkrFjzpbfXIbLVwhJ30VxM2Pc",
+    },
     authors: [{ name: settings.ownerName, url: siteUrl }],
     creator: settings.ownerName,
     publisher: settings.ownerName,
