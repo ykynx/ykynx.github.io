@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { getPublicSettings } from "@/lib/public-data";
 import { BASE_PATH } from "@/lib/supabase";
 
+export const dynamic = "force-static";
+
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const settings = await getPublicSettings();
   const base = BASE_PATH || "";

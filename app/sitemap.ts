@@ -6,6 +6,8 @@ import {
 } from "@/lib/public-data";
 import { BASE_PATH, SITE_URL } from "@/lib/supabase";
 
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [settings, projects, posts] = await Promise.all([
     getPublicSettings(),
