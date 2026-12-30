@@ -1,7 +1,7 @@
 import type { SiteSettings } from "./types";
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  ownerName: "Yanis",
+  ownerName: "Your Name",
   siteTitle: "Personal Universe",
   siteUrl: "https://ykynx.github.io",
   metaDescription:
@@ -33,14 +33,19 @@ export const SEED_SOCIAL_LINKS = [
   { platform: "github", label: "GitHub", url: "https://github.com/ykynx" },
   { platform: "youtube", label: "YouTube", url: "https://www.youtube.com/@xvyaz" },
   { platform: "twitch", label: "Twitch", url: "https://www.twitch.tv/y7kace" },
+  { platform: "instagram", label: "Instagram", url: "https://www.instagram.com/7.yazzz/" },
+  { platform: "discord", label: "Discord", url: "https://discord.gg/9JwmfhtdpB" },
+  { platform: "tiktok", label: "TikTok", url: "https://www.tiktok.com/@7.yazzz" },
 ];
 
 export const PLATFORM_OPTIONS = [
   { value: "github", label: "GitHub" },
   { value: "youtube", label: "YouTube" },
   { value: "twitch", label: "Twitch" },
-  { value: "x", label: "X" },
   { value: "instagram", label: "Instagram" },
+  { value: "discord", label: "Discord" },
+  { value: "tiktok", label: "TikTok" },
+  { value: "x", label: "X" },
   { value: "linkedin", label: "LinkedIn" },
   { value: "website", label: "Website" },
   { value: "custom", label: "Custom link" },

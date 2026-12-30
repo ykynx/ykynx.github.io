@@ -116,13 +116,17 @@ function Sculpture({
       <group ref={ringA} rotation={[1.22, 0.24, 0.15]}>
         <mesh>
           <torusGeometry args={[2.06, 0.024, 16, mobile ? 120 : 220, Math.PI * 1.42]} />
-          <meshPhysicalMaterial
-            color="#ded8cc"
-            metalness={1}
-            roughness={0.16}
-            clearcoat={0.6}
-            envMapIntensity={2.1}
-          />
+          {mobile ? (
+            <meshBasicMaterial color="#ded8cc" transparent opacity={0.74} />
+          ) : (
+            <meshPhysicalMaterial
+              color="#ded8cc"
+              metalness={1}
+              roughness={0.16}
+              clearcoat={0.6}
+              envMapIntensity={2.1}
+            />
+          )}
         </mesh>
       </group>
 

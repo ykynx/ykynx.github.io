@@ -21,7 +21,7 @@ insert into public.site_settings (id, data)
 values (
   1,
   $json${
-    "ownerName": "Yanis",
+    "ownerName": "Your Name",
     "siteTitle": "Personal Universe",
     "siteUrl": "https://ykynx.github.io",
     "metaDescription": "A personal digital universe: selected work, experiments, writing and a living portrait, written and shaped by its owner.",
@@ -92,7 +92,10 @@ select v.platform, v.label, v.url, true, v.sort_order
 from (values
   ('github', 'GitHub', 'https://github.com/ykynx', 0),
   ('youtube', 'YouTube', 'https://www.youtube.com/@xvyaz', 1),
-  ('twitch', 'Twitch', 'https://www.twitch.tv/y7kace', 2)
+  ('twitch', 'Twitch', 'https://www.twitch.tv/y7kace', 2),
+  ('instagram', 'Instagram', 'https://www.instagram.com/7.yazzz/', 3),
+  ('discord', 'Discord', 'https://discord.gg/9JwmfhtdpB', 4),
+  ('tiktok', 'TikTok', 'https://www.tiktok.com/@7.yazzz', 5)
 ) as v(platform, label, url, sort_order)
 where not exists (select 1 from public.social_links);
 

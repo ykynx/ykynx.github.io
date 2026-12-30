@@ -53,6 +53,25 @@ export function SocialIcon({ platform, ...props }: { platform: string } & IconPr
     );
   }
 
+  if (key === "discord") {
+    return (
+      <svg {...shared} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+        <path d="M7.1 6.2c-2.3 1.4-3.8 4.7-4.1 9.7-.1 1.7 1.8 2.8 3.2 1.8l2.6-1.7h6.4l2.6 1.7c1.4 1 3.3-.1 3.2-1.8-.3-5-1.8-8.3-4.1-9.7-1.6.6-3.2.9-4.9.9s-3.3-.3-4.9-.9Z" />
+        <path d="M8.5 12h3M10 10.5v3" />
+        <circle cx="15" cy="11.5" r=".7" fill="currentColor" stroke="none" />
+        <circle cx="17.5" cy="13.8" r=".7" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+
+  if (key === "tiktok") {
+    return (
+      <svg {...shared}>
+        <path d="M16.2 3h3.1c.2 2.4 1.8 4.2 4.2 4.5v3.2a8.1 8.1 0 0 1-4.1-1.2v6.1a6.6 6.6 0 1 1-6.6-6.6c.5 0 1 .1 1.5.2v3.5a3.1 3.1 0 1 0 1.9 2.9V3Z" transform="translate(-2.4 -1.2) scale(.92)" />
+      </svg>
+    );
+  }
+
   if (key === "linkedin") {
     return (
       <svg {...shared}>

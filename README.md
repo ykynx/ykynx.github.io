@@ -14,7 +14,7 @@ A private-owned personal website and Control Center. The public site is a fully 
 - Interactive Three.js / React Three Fiber hero sculpture with mouse parallax, cinematic entrance, mobile tuning, reduced-motion handling and a lightweight non-WebGL fallback
 - `/`, `/about`, `/projects`, `/projects/[slug]`, `/creative`, `/journal`, `/journal/[slug]`, `/contact`, `/404`
 - Desktop Pet as the only supplied project, with empty description, status, technologies, links, images and category. Nothing is invented.
-- The exact supplied social profiles: GitHub, YouTube and Twitch
+- The exact supplied social profiles: GitHub, YouTube, Twitch, Instagram, Discord and TikTok
 - Editable goals on `/about`; hidden until the owner writes and publishes them
 - Contact form stored privately in Supabase
 - Markdown journal, creative experiments, page metadata, canonical URLs, Open Graph image, sitemap, robots, manifest and semantic HTML
@@ -78,7 +78,7 @@ The repository is a GitHub user site (`ykynx.github.io`), so it is served from t
 
 Open https://ykynx.github.io/admin/login and sign in with the Supabase Auth user created above. No default or hard-coded credentials exist.
 
-The seeded owner name is **Yanis**, the supplied real name. You can change it at any time in **Content → Personal info**; the wordmark, hero title and metadata are generated from that field.
+The seeded owner name is **Your Name**, an editable placeholder because no real name was supplied. Replace it in **Content → Personal info** before publishing; the wordmark, hero title and metadata are generated from that field.
 
 ## Publishing model
 

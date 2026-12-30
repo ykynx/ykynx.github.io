@@ -164,7 +164,7 @@ export function SocialManager() {
       <PageHeader
         eyebrow="Content / Social links"
         title="Social profiles"
-        description="The three supplied profiles are included exactly as provided. Add, edit, reorder or hide links here; only visible links appear on the public site."
+        description="The supplied profiles are included exactly as provided. Add, edit, reorder or hide links here; only visible links appear on the public site."
         actions={
           <button type="button" onClick={openCreate} className="btn btn-ember !min-h-9 !px-4 !text-[0.62rem]">
             <Plus className="h-3.5 w-3.5" />
