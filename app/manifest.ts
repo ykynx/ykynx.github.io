@@ -17,8 +17,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     background_color: "#050607",
     theme_color: "#050607",
     icons: [
-      { src: `${base}/icon`, sizes: "64x64", type: "image/png" },
-      { src: `${base}/apple-icon`, sizes: "180x180", type: "image/png" },
+      { src: `${base}/favicon.png`, sizes: "64x64", type: "image/png" },
+      { src: `${base}/apple-touch-icon.png`, sizes: "180x180", type: "image/png" },
     ],
   };
 }

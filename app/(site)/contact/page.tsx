@@ -5,6 +5,7 @@ import { PageIntro } from "@/components/public/PageIntro";
 import { ContactForm } from "@/components/public/ContactForm";
 import { SocialLinks } from "@/components/SocialLinks";
 import { getPublicSettings, getPublicSocials } from "@/lib/public-data";
+import { ogImage } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicSettings();
@@ -13,7 +14,11 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Contact",
     description,
     alternates: { canonical: "/contact/" },
-    openGraph: { title: `Contact — ${settings.ownerName}`, description },
+    openGraph: {
+      title: `Contact — ${settings.ownerName}`,
+      description,
+      images: ogImage(`Contact — ${settings.ownerName}`),
+    },
   };
 }
 

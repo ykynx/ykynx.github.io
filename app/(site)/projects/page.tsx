@@ -5,6 +5,7 @@ import { PageIntro } from "@/components/public/PageIntro";
 import { ProjectCard } from "@/components/public/ProjectCard";
 import { EmptyState } from "@/components/public/EmptyState";
 import { getPublicProjects, getPublicSettings } from "@/lib/public-data";
+import { ogImage } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicSettings();
@@ -13,7 +14,11 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Projects",
     description,
     alternates: { canonical: "/projects/" },
-    openGraph: { title: `Projects — ${settings.ownerName}`, description },
+    openGraph: {
+      title: `Projects — ${settings.ownerName}`,
+      description,
+      images: ogImage(`Projects — ${settings.ownerName}`),
+    },
   };
 }
 

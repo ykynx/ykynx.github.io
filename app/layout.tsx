@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, JetBrains_Mono, Manrope } from "next/font/google";
 import { getPublicSettings } from "@/lib/public-data";
-import { SITE_URL } from "@/lib/supabase";
+import { BASE_PATH, SITE_URL } from "@/lib/supabase";
+import { ogImage } from "@/lib/seo";
 import "./globals.css";
 
 const instrument = Instrument_Serif({
@@ -51,6 +52,11 @@ export async function generateMetadata(): Promise<Metadata> {
     authors: [{ name: settings.ownerName, url: siteUrl }],
     creator: settings.ownerName,
     publisher: settings.ownerName,
+    icons: {
+      icon: [{ url: `${BASE_PATH}/favicon.png`, type: "image/png", sizes: "64x64" }],
+      shortcut: [{ url: `${BASE_PATH}/favicon.png`, type: "image/png" }],
+      apple: [{ url: `${BASE_PATH}/apple-touch-icon.png`, sizes: "180x180", type: "image/png" }],
+    },
     openGraph: {
       type: "website",
       siteName: settings.siteTitle,
@@ -58,11 +64,13 @@ export async function generateMetadata(): Promise<Metadata> {
       description: settings.metaDescription,
       url: siteUrl,
       locale: "en_US",
+      images: ogImage(`${settings.ownerName} — ${settings.siteTitle}`),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: settings.metaDescription,
+      images: [`${BASE_PATH}/og-image.png`],
     },
     robots: {
       index: true,

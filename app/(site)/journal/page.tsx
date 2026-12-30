@@ -7,6 +7,7 @@ import { PageIntro } from "@/components/public/PageIntro";
 import { EmptyState } from "@/components/public/EmptyState";
 import { getPublicPosts, getPublicSettings } from "@/lib/public-data";
 import { formatDate, truncate } from "@/lib/utils";
+import { ogImage } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicSettings();
@@ -15,7 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Journal",
     description,
     alternates: { canonical: "/journal/" },
-    openGraph: { title: `Journal — ${settings.ownerName}`, description },
+    openGraph: {
+      title: `Journal — ${settings.ownerName}`,
+      description,
+      images: ogImage(`Journal — ${settings.ownerName}`),
+    },
   };
 }
 

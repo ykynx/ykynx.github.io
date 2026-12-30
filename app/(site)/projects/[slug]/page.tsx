@@ -11,6 +11,7 @@ import {
   getPublicSettings,
 } from "@/lib/public-data";
 import { safeExternalUrl, truncate } from "@/lib/utils";
+import { ogImage } from "@/lib/seo";
 import type { Project } from "@/lib/types";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -52,6 +53,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${project.name} — ${settings.ownerName}`,
       description,
       url: `/projects/${project.slug}/`,
+      images: ogImage(project.name),
     },
   };
 }

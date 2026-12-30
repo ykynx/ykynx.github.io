@@ -10,6 +10,7 @@ import {
   getPublicSettings,
 } from "@/lib/public-data";
 import { formatDate, safeMediaUrl, truncate } from "@/lib/utils";
+import { ogImage } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -49,6 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       url: `/journal/${post.slug}/`,
       publishedTime: new Date(post.publishedAt || post.createdAt).toISOString(),
+      images: ogImage(post.title),
     },
   };
 }

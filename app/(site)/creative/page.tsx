@@ -7,6 +7,7 @@ import { PageIntro } from "@/components/public/PageIntro";
 import { EmptyState } from "@/components/public/EmptyState";
 import { getPublicCreative, getPublicSettings } from "@/lib/public-data";
 import { safeExternalUrl, safeMediaUrl, truncate } from "@/lib/utils";
+import { ogImage } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicSettings();
@@ -15,7 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Creative",
     description,
     alternates: { canonical: "/creative/" },
-    openGraph: { title: `Creative — ${settings.ownerName}`, description },
+    openGraph: {
+      title: `Creative — ${settings.ownerName}`,
+      description,
+      images: ogImage(`Creative — ${settings.ownerName}`),
+    },
   };
 }
 

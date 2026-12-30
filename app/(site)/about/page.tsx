@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/public/SectionHeading";
 import { getPublicGoals, getPublicSettings } from "@/lib/public-data";
 import type { Goal } from "@/lib/types";
 import { truncate } from "@/lib/utils";
+import { ogImage } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicSettings();
@@ -15,7 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "About",
     description,
     alternates: { canonical: "/about/" },
-    openGraph: { title: `About — ${settings.ownerName}`, description },
+    openGraph: {
+      title: `About — ${settings.ownerName}`,
+      description,
+      images: ogImage(`About — ${settings.ownerName}`),
+    },
   };
 }
 
