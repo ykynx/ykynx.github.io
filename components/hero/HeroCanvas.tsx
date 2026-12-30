@@ -19,10 +19,12 @@ function Sculpture({
   mobile,
   reducedMotion,
   offsetX,
+  offsetY,
 }: {
   mobile: boolean;
   reducedMotion: boolean;
   offsetX: number;
+  offsetY: number;
 }) {
   const group = useRef<THREE.Group>(null);
   const core = useRef<THREE.Mesh>(null);
@@ -58,10 +60,12 @@ function Sculpture({
     const eased = reducedMotion ? 1 : easeOutCubic(Math.min(age / 2.1, 1));
     const clampedDelta = Math.min(delta, 0.05);
 
-    groupObj.scale.setScalar(0.74 + 0.26 * eased);
+    const mobileScale = mobile ? 0.84 : 1;
+    groupObj.scale.setScalar((0.74 + 0.26 * eased) * mobileScale);
     groupObj.position.set(
       offsetX + (reducedMotion ? 0 : pointer.current.x * 0.16),
-      (reducedMotion ? 0 : -pointer.current.y * 0.12) +
+      offsetY +
+        (reducedMotion ? 0 : -pointer.current.y * 0.12) +
         (1 - eased) * -0.45 +
         (reducedMotion ? 0 : Math.sin(elapsed * 0.42) * 0.055),
       0,
@@ -212,6 +216,7 @@ function CameraRig({
 
 export default function HeroCanvas({ mobile, reducedMotion, visible }: HeroCanvasProps) {
   const offsetX = mobile ? 0 : 1.42;
+  const offsetY = mobile ? 0.72 : 0;
 
   return (
     <Canvas
@@ -270,7 +275,12 @@ export default function HeroCanvas({ mobile, reducedMotion, visible }: HeroCanva
         />
       </Environment>
 
-      <Sculpture mobile={mobile} reducedMotion={reducedMotion} offsetX={offsetX} />
+      <Sculpture
+        mobile={mobile}
+        reducedMotion={reducedMotion}
+        offsetX={offsetX}
+        offsetY={offsetY}
+      />
 
       {!mobile && (
         <ContactShadows

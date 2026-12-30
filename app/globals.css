@@ -35,9 +35,10 @@
   --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
 }
 
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
 html {
   background: var(--ink);
@@ -95,11 +96,12 @@ button {
   cursor: pointer;
 }
 
-img,
-svg,
-canvas {
-  display: block;
-  max-width: 100%;
+  img,
+  svg,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
 }
 
 ::-webkit-scrollbar {
