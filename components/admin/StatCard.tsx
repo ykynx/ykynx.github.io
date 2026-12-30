@@ -13,11 +13,12 @@ export function StatCard({
   value: React.ReactNode;
   hint?: string;
   icon?: LucideIcon;
-  tone?: "default" | "ember" | "ion" | "success" | "warning" | "danger";
+  tone?: "default" | "neutral" | "ember" | "ion" | "success" | "warning" | "danger";
   className?: string;
 }) {
   const iconTone = {
     default: "border-white/[0.08] bg-white/[0.035] text-muted",
+    neutral: "border-white/[0.08] bg-white/[0.035] text-muted",
     ember: "border-ember/25 bg-ember/10 text-ember",
     ion: "border-ion/20 bg-ion/10 text-ion",
     success: "border-success/25 bg-success/10 text-success",

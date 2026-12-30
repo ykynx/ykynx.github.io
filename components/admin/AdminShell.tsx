@@ -231,7 +231,11 @@ export function AdminShell({ children }: { children: ReactNode }) {
   }, [activeItem, path]);
 
   const pageTitle = PAGE_TITLES[path] || activeChild?.label || activeItem?.label || "Control Center";
-  const breadcrumb = ["Control Center", activeItem?.label, activeChild && activeChild.label !== activeItem.label ? activeChild.label : null]
+  const breadcrumb = [
+    "Control Center",
+    activeItem?.label,
+    activeChild && activeItem && activeChild.label !== activeItem.label ? activeChild.label : null,
+  ]
     .filter(Boolean)
     .join(" / ");
 

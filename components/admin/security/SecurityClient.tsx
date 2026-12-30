@@ -82,6 +82,17 @@ export function SecurityClient() {
 
   const sessionExpiry = session?.expires_at ? session.expires_at * 1000 : null;
   const lastSignIn = user?.last_sign_in_at ? Date.parse(user.last_sign_in_at) : null;
+  const sessionIssuedAt = useMemo(() => {
+    try {
+      const tokenPart = session?.access_token?.split(".")[1];
+      if (!tokenPart) return null;
+      const normalized = tokenPart.replace(/-/g, "+").replace(/_/g, "/");
+      const payload = JSON.parse(atob(normalized)) as { iat?: number };
+      return typeof payload.iat === "number" ? payload.iat * 1000 : null;
+    } catch {
+      return null;
+    }
+  }, [session?.access_token]);
 
   async function changePassword(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -283,7 +294,7 @@ export function SecurityClient() {
                 <div className="grid grid-cols-[8rem_1fr] gap-4 py-3">
                   <dt className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-dim">Session started</dt>
                   <dd className="text-[0.78rem] text-paper/80">
-                    {session?.created_at ? formatDateTime(session.created_at * 1000) : "—"}
+                    {sessionIssuedAt ? formatDateTime(sessionIssuedAt) : "—"}
                   </dd>
                 </div>
                 <div className="grid grid-cols-[8rem_1fr] gap-4 py-3">
