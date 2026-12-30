@@ -17,6 +17,7 @@ export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const posts = await getPublicPosts();
+  if (posts.length === 0) return [{ slug: "index" }];
   return posts.map((post) => ({ slug: post.slug }));
 }
 
@@ -26,7 +27,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     getPublicPostBySlug(slug),
     getPublicSettings(),
   ]);
-  if (!post) return { title: "Entry not found" };
+  if (!post) {
+    if (slug === "index") {
+      return {
+        title: "Journal",
+        description: "Notes, essays and observations from the making of things.",
+        alternates: { canonical: "/journal/" },
+        robots: { index: false, follow: true },
+      };
+    }
+    return { title: "Entry not found" };
+  }
   const description = post.excerpt || truncate(post.body, 160) || settings.metaDescription;
   return {
     title: post.title,
@@ -48,7 +59,35 @@ export default async function JournalPostPage({ params }: PageProps) {
     getPublicPostBySlug(slug),
     getPublicSettings(),
   ]);
-  if (!post || !settings.sections.journal) notFound();
+  if (!settings.sections.journal) notFound();
+  if (!post) {
+    if (slug !== "index") notFound();
+    return (
+      <section className="flex min-h-[70svh] items-center pb-24 pt-36 md:pb-32 md:pt-44">
+        <div className="shell">
+          <Link
+            href="/journal"
+            className="link-underline font-mono text-[0.64rem] uppercase tracking-[0.2em] text-muted transition hover:text-paper"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            All entries
+          </Link>
+          <p className="eyebrow mt-12">Journal</p>
+          <h1 className="display mt-5 max-w-3xl text-balance text-[clamp(3.2rem,8vw,6.6rem)] text-paper">
+            The first entry is waiting to be <em className="italic">written.</em>
+          </h1>
+          <p className="mt-6 max-w-xl text-[1rem] leading-relaxed text-muted">
+            No journal entries have been published yet. When the owner writes and publishes
+            one, it will appear here.
+          </p>
+          <Link href="/journal" className="btn btn-outline mt-9">
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back to journal
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   const cover = post.coverImage ? safeMediaUrl(post.coverImage) : null;
 

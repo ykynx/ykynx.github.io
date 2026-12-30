@@ -19,6 +19,7 @@ export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const projects = await getPublicProjects();
+  if (projects.length === 0) return [{ slug: "index" }];
   return projects.map((project) => ({ slug: project.slug }));
 }
 
@@ -28,7 +29,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     getPublicProjectBySlug(slug),
     getPublicSettings(),
   ]);
-  if (!project) return { title: "Project not found" };
+  if (!project) {
+    if (slug === "index") {
+      return {
+        title: "Projects",
+        description: "Selected projects, presented in the owner's own words.",
+        alternates: { canonical: "/projects/" },
+        robots: { index: false, follow: true },
+      };
+    }
+    return { title: "Project not found" };
+  }
   const description =
     truncate(project.description, 160) ||
     `${project.name}, a project by ${settings.ownerName}.`;
@@ -53,7 +64,35 @@ export default async function ProjectPage({ params }: PageProps) {
     getPublicProjects(),
   ]);
 
-  if (!project || !settings.sections.projects) notFound();
+  if (!settings.sections.projects) notFound();
+  if (!project) {
+    if (slug !== "index") notFound();
+    return (
+      <section className="flex min-h-[70svh] items-center pb-24 pt-36 md:pb-32 md:pt-44">
+        <div className="shell">
+          <Link
+            href="/projects"
+            className="link-underline font-mono text-[0.64rem] uppercase tracking-[0.2em] text-muted transition hover:text-paper"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            All projects
+          </Link>
+          <p className="eyebrow mt-12">Project archive</p>
+          <h1 className="display mt-5 max-w-3xl text-balance text-[clamp(3.2rem,8vw,6.6rem)] text-paper">
+            The first project is being <em className="italic">prepared.</em>
+          </h1>
+          <p className="mt-6 max-w-xl text-[1rem] leading-relaxed text-muted">
+            No projects are published yet. When the owner publishes one, it will appear here
+            with only the details they choose to share.
+          </p>
+          <Link href="/projects" className="btn btn-outline mt-9">
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back to projects
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   const projectIndex = projects.findIndex((item) => item.id === project.id);
   const nextProject: Project | undefined =
