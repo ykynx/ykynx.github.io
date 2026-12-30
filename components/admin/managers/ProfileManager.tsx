@@ -191,7 +191,7 @@ export function ProfileManager() {
                   required
                 />
                 <p className="mt-1.5 text-[0.66rem] text-dim">
-                  The wordmark and hero are generated from this name. The default “Your Name” is only a placeholder.
+                  The wordmark and hero are generated from this name. Change it whenever you like.
                 </p>
               </div>
               <div>

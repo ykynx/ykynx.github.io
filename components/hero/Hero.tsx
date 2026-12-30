@@ -56,15 +56,14 @@ export function Hero({ settings, socials }: { settings: SiteSettings; socials: S
           <h1 className="display mt-7 text-paper text-[clamp(4.2rem,12.8vw,11.4rem)] md:text-[clamp(5.2rem,9.6vw,10.4rem)]">
             <motion.span {...enter(0.25)} className="block">
               {first}
+              {!last && <span className="text-ember">.</span>}
             </motion.span>
             {last ? (
               <motion.span {...enter(0.37)} className="block pl-[0.07em] italic text-paper">
                 {last}
                 <span className="not-italic text-ember">.</span>
               </motion.span>
-            ) : (
-              <span className="text-ember">.</span>
-            )}
+            ) : null}
           </h1>
 
           <motion.p

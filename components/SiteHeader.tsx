@@ -60,8 +60,8 @@ export function SiteHeader({
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-500",
           scrolled || open
-            ? "border-b border-white/10 bg-ink/80 backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent",
+            ? "border-b border-white/10 bg-ink/85 backdrop-blur-xl"
+            : "border-b border-transparent bg-gradient-to-b from-ink/95 via-ink/55 to-transparent",
         )}
       >
         <div className="shell flex h-[74px] items-center justify-between gap-6">

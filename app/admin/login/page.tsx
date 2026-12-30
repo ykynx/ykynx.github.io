@@ -117,7 +117,15 @@ export default function AdminLoginPage() {
                 <li className="flex gap-3">
                   <span className="font-mono text-[0.62rem] text-ember">01</span>
                   <span>
-                    Create a Supabase project and run <code className="text-ion">supabase/schema.sql</code>{" "}
+                    Create a Supabase project and run{" "}
+                    <a
+                      href="https://github.com/ykynx/ykynx.github.io/blob/main/supabase/schema.sql"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-ion underline underline-offset-2"
+                    >
+                      supabase/schema.sql
+                    </a>{" "}
                     in the SQL Editor.
                   </span>
                 </li>
