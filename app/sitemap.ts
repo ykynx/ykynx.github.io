@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getPublicProjects(),
     getPublicPosts(),
   ]);
-  const root = `${SITE_URL}${BASE_PATH}`;
+  const root = `${(settings.siteUrl || SITE_URL).replace(/\/+$/, "")}${BASE_PATH}`;
   const now = new Date();
   const entries: MetadataRoute.Sitemap = [
     { url: `${root}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },

@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
+import { getPublicSettings } from "@/lib/public-data";
 import { BASE_PATH, SITE_URL } from "@/lib/supabase";
 
 export const dynamic = "force-static";
 
-export default function robots(): MetadataRoute.Robots {
-  const root = `${SITE_URL}${BASE_PATH}`;
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const settings = await getPublicSettings();
+  const root = `${(settings.siteUrl || SITE_URL).replace(/\/+$/, "")}${BASE_PATH}`;
   return {
     rules: [
       {
