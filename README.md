@@ -128,7 +128,7 @@ Without Supabase environment variables the build still succeeds: the public site
 - **Geo** uses a coarse country header from the proxy when present. If none is sent, the value is `Unknown`. No IP address is stored for analytics.
 - **Realtime** means distinct visitors with a page view in the last five minutes.
 - **Core Web Vitals** come only from real browser reports (`FCP`, `LCP`, `INP`, `CLS`, `TTFB`). The performance page shows p75 values and says so when no samples exist.
-- **Uptime** is an external HTTP request to the canonical public URL every five minutes via `pg_cron` → `pg_net` → `uptime_samples`. No samples means the schema or extensions are not installed; it is never replaced with fake values.
+- **Uptime** is an external HTTP request to the canonical public URL every five minutes via `pg_cron` → `pg_net` → `uptime_samples`. Because `pg_net` sends after the calling transaction commits, the queue job and the collect job (one minute later) are separate transactions; **Run check now** queues and then collects in fresh RPC calls. No samples means the schema or extensions are not installed; it is never replaced with fake values.
 - **Errors** come from public error boundaries and admin RPC/API failures. The error page can mark events resolved, reopen or delete them.
 - **Database** statistics are returned by `admin_database_stats()` and require authentication.
 - **Backups** are application-level JSON snapshots of editable content (`site_settings`, projects, goals, social links, journal posts, creative works). Full database backups, PITR and infrastructure monitoring are Supabase-plan features shown in the Supabase dashboard.

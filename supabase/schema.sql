@@ -577,7 +577,7 @@ begin
         select
           coalesce(nullif(source, ''), 'Direct') as source,
           count(*)::int as sessions,
-          round(100.0 * count(*) / greatest(sum(count(*)) over (), 1), 1)::double precision as share
+          round(100.0 * count(*) / greatest(sum(count(*)) over (), 1::bigint), 1)::double precision as share
         from public.analytics_sessions
         where started_at >= v_from and started_at <= v_to
         group by 1
@@ -589,7 +589,7 @@ begin
         select
           coalesce(nullif(country, ''), 'Unknown') as country,
           count(*)::int as sessions,
-          round(100.0 * count(*) / greatest(sum(count(*)) over (), 1), 1)::double precision as share
+          round(100.0 * count(*) / greatest(sum(count(*)) over (), 1::bigint), 1)::double precision as share
         from public.analytics_sessions
         where started_at >= v_from and started_at <= v_to
         group by 1
@@ -601,7 +601,7 @@ begin
         select
           coalesce(nullif(device_type, ''), 'Unknown') as device_type,
           count(*)::int as sessions,
-          round(100.0 * count(*) / greatest(sum(count(*)) over (), 1), 1)::double precision as share
+          round(100.0 * count(*) / greatest(sum(count(*)) over (), 1::bigint), 1)::double precision as share
         from public.analytics_sessions
         where started_at >= v_from and started_at <= v_to
         group by 1
@@ -613,7 +613,7 @@ begin
         select
           coalesce(nullif(browser, ''), 'Unknown') as browser,
           count(*)::int as sessions,
-          round(100.0 * count(*) / greatest(sum(count(*)) over (), 1), 1)::double precision as share
+          round(100.0 * count(*) / greatest(sum(count(*)) over (), 1::bigint), 1)::double precision as share
         from public.analytics_sessions
         where started_at >= v_from and started_at <= v_to
         group by 1
@@ -797,11 +797,29 @@ end;
 $$;
 
 -- ─────────────────────────────────────────────────────────────
--- Uptime monitoring: pg_cron → pg_net → uptime_samples
+-- Uptime monitoring: two-phase pg_cron + pg_net → uptime_samples
+--
+-- pg_net only starts an HTTP request after the calling transaction commits,
+-- so queueing and collecting must be separate transactions. The queue job runs
+-- every five minutes; the collect job runs one minute later.
 -- ─────────────────────────────────────────────────────────────
 
-create or replace function public.run_uptime_check()
-returns void
+create table if not exists public.uptime_requests (
+  id bigint primary key,
+  url text not null,
+  source text not null default 'supabase-cron',
+  requested_at timestamptz not null default now(),
+  collected_at timestamptz
+);
+alter table public.uptime_requests enable row level security;
+create index if not exists uptime_requests_pending_idx
+  on public.uptime_requests (requested_at)
+  where collected_at is null;
+
+-- Queue a single HTTP GET. Returns immediately; the request is sent when the
+-- transaction commits. Safe to call from the authenticated Control Center.
+create or replace function public.queue_uptime_check(p_source text default 'supabase-cron')
+returns bigint
 language plpgsql
 security definer
 set search_path = public, net, pg_catalog
@@ -809,61 +827,115 @@ as $$
 declare
   v_url text;
   v_request_id bigint;
-  v_status_code integer;
-  v_error text;
-  v_elapsed_ms integer;
-  v_status text;
-  v_started timestamptz := clock_timestamp();
-  v_previous text;
-  v_found boolean := false;
-  i integer;
 begin
   select coalesce(nullif(data->>'siteUrl', ''), 'https://ykynx.github.io/')
     into v_url
     from public.site_settings where id = 1;
-  if v_url is null or v_url = '' then
-    v_url := 'https://ykynx.github.io/';
+
+  v_url := rtrim(coalesce(nullif(v_url, ''), 'https://ykynx.github.io/'), '/') || '/';
+  v_request_id := net.http_get(url := v_url, timeout_milliseconds := 6000);
+
+  insert into public.uptime_requests (id, url, source)
+  values (v_request_id, v_url, coalesce(nullif(p_source, ''), 'manual'));
+
+  delete from public.uptime_requests
+  where requested_at < now() - interval '30 days';
+
+  return v_request_id;
+end;
+$$;
+
+-- Read the pg_net response for a queued request and record one uptime sample.
+-- Returns {"ready": false} while the response is still in flight, so the admin
+-- UI can retry in a fresh transaction.
+create or replace function public.collect_uptime_check(p_request_id bigint)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, net, pg_catalog
+as $$
+declare
+  v_req public.uptime_requests%rowtype;
+  v_resp record;
+  v_found boolean := false;
+  v_status text;
+  v_elapsed_ms integer;
+  v_error text := '';
+  v_status_code integer;
+  v_previous text;
+  v_age_seconds double precision;
+  v_sample_id bigint;
+  v_checked_at timestamptz;
+begin
+  select * into v_req
+    from public.uptime_requests
+    where id = p_request_id
+    for update;
+
+  if not found then
+    return jsonb_build_object('ready', false, 'error', 'Unknown uptime request');
   end if;
 
-  select status into v_previous from public.uptime_samples order by checked_at desc limit 1;
+  if v_req.collected_at is not null then
+    return jsonb_build_object('ready', true, 'alreadyCollected', true);
+  end if;
 
-  begin
-    v_request_id := net.http_get(url := v_url, timeout_milliseconds := 6000);
+  select r.status_code, r.timed_out, coalesce(r.error_msg, ''), r.created
+    into v_resp
+    from net._http_response r
+    where r.id = p_request_id;
 
-    for i in 1..20 loop
-      select r.status_code, coalesce(r.error_msg, '')
-        into v_status_code, v_error
-        from net._http_response r
-        where r.id = v_request_id;
-      if found then
-        v_found := true;
-        exit;
-      end if;
-      perform pg_sleep(0.25);
-    end loop;
-
-    v_elapsed_ms := greatest(1, floor(extract(epoch from (clock_timestamp() - v_started)) * 1000)::int);
-
-    if not v_found then
-      v_error := coalesce(nullif(v_error, ''), 'No response before the check window closed');
-      v_status := 'down';
-    elsif v_status_code between 200 and 399 then
-      v_status := case when v_elapsed_ms > 1500 then 'degraded' else 'up' end;
-    else
-      v_status := 'down';
+  if found then
+    v_found := true;
+    v_status_code := v_resp.status_code;
+    v_error := v_resp.error_msg;
+    v_checked_at := coalesce(v_resp.created, now());
+    v_elapsed_ms := greatest(
+      1,
+      floor(extract(epoch from (coalesce(v_resp.created, now()) - v_req.requested_at)) * 1000)::int
+    );
+  else
+    v_age_seconds := extract(epoch from (now() - v_req.requested_at));
+    if v_age_seconds < 8 then
+      return jsonb_build_object('ready', false);
     end if;
-  exception when others then
-    v_error := sqlerrm;
-    v_elapsed_ms := greatest(1, floor(extract(epoch from (clock_timestamp() - v_started)) * 1000)::int);
+    v_checked_at := now();
+    v_elapsed_ms := greatest(1, floor(v_age_seconds * 1000)::int);
+    v_error := 'No response from pg_net within the check window';
+  end if;
+
+  if not v_found then
     v_status := 'down';
-  end;
+  elsif v_resp.timed_out then
+    v_status := 'down';
+    v_error := coalesce(nullif(v_error, ''), 'Request timed out');
+  elsif v_status_code between 200 and 399 then
+    v_status := case when v_elapsed_ms > 1500 then 'degraded' else 'up' end;
+  else
+    v_status := 'down';
+    v_error := coalesce(
+      nullif(v_error, ''),
+      'HTTP ' || coalesce(v_status_code::text, 'error')
+    );
+  end if;
+
+  select status into v_previous
+    from public.uptime_samples
+    order by checked_at desc
+    limit 1;
 
   insert into public.uptime_samples (checked_at, status, response_time_ms, source, details, error)
   values (
-    now(), v_status, v_elapsed_ms, 'supabase-cron',
-    jsonb_build_object('url', v_url, 'statusCode', v_status_code),
+    v_checked_at,
+    v_status,
+    v_elapsed_ms,
+    v_req.source,
+    jsonb_build_object('url', v_req.url, 'statusCode', v_status_code),
     coalesce(v_error, '')
-  );
+  )
+  returning id into v_sample_id;
+
+  update public.uptime_requests set collected_at = now() where id = p_request_id;
 
   if v_status is distinct from v_previous and (v_previous is not null or v_status <> 'up') then
     insert into public.notifications (type, severity, title, body, link)
@@ -875,12 +947,22 @@ begin
         when 'degraded' then 'Website response is degraded'
         else 'Website is unavailable'
       end,
-      v_url || ' · ' || v_elapsed_ms::text || ' ms',
+      v_req.url || ' · ' || v_elapsed_ms::text || ' ms',
       '/admin/monitoring/uptime'
     );
   end if;
+
+  return jsonb_build_object(
+    'ready', true,
+    'sampleId', v_sample_id,
+    'status', v_status,
+    'responseTimeMs', v_elapsed_ms,
+    'checkedAt', floor(extract(epoch from v_checked_at) * 1000)::bigint
+  );
 end;
 $$;
+
+drop function if exists public.run_uptime_check();
 
 -- ─────────────────────────────────────────────────────────────
 -- Permissions for RPCs
@@ -890,18 +972,34 @@ revoke all on function public.admin_analytics_summary(integer) from public, anon
 revoke all on function public.admin_realtime() from public, anon;
 revoke all on function public.admin_vitals_summary(integer) from public, anon;
 revoke all on function public.admin_database_stats() from public, anon;
-revoke all on function public.run_uptime_check() from public, anon;
+revoke all on function public.queue_uptime_check(text) from public, anon;
+revoke all on function public.collect_uptime_check(bigint) from public, anon;
 
 grant execute on function public.admin_analytics_summary(integer) to authenticated;
 grant execute on function public.admin_realtime() to authenticated;
 grant execute on function public.admin_vitals_summary(integer) to authenticated;
 grant execute on function public.admin_database_stats() to authenticated;
-grant execute on function public.run_uptime_check() to authenticated;
+grant execute on function public.queue_uptime_check(text) to authenticated;
+grant execute on function public.collect_uptime_check(bigint) to authenticated;
 
--- Run an uptime check every five minutes. pg_cron and pg_net must be available
--- (they are enabled on Supabase projects).
+-- Replace the original single-phase job if it exists, then schedule queue and
+-- collect as two separate transactions.
+do $$
+begin
+  perform cron.unschedule('personal-universe-uptime-check');
+exception when others then
+  null;
+end;
+$$;
+
 select cron.schedule(
-  'personal-universe-uptime-check',
+  'personal-universe-uptime-queue',
   '*/5 * * * *',
-  'select public.run_uptime_check();'
+  'select public.queue_uptime_check();'
+);
+
+select cron.schedule(
+  'personal-universe-uptime-collect',
+  '1-59/5 * * * *',
+  'select public.collect_uptime_check(id) from public.uptime_requests where collected_at is null order by requested_at limit 1;'
 );

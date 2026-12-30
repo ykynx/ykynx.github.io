@@ -363,10 +363,42 @@ export async function getUptimeSummary(days = 7): Promise<UptimeSummary> {
   };
 }
 
-export async function runUptimeCheck(): Promise<void> {
+function wait(ms: number): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+/**
+ * pg_net starts HTTP requests only after the calling transaction commits, so a
+ * manual uptime check queues in one RPC, then collects the response in fresh
+ * RPC calls until pg_net has written it.
+ */
+export async function runUptimeCheck(): Promise<{ status?: string; alreadyCollected?: boolean }> {
   const client = requireClient();
-  const { error } = await client.rpc("run_uptime_check");
+  const { data: queued, error } = await client.rpc("queue_uptime_check", {
+    p_source: "manual",
+  });
   if (error) throw new Error(error.message);
+  const requestId = Number(queued);
+  if (!Number.isFinite(requestId) || requestId <= 0) {
+    throw new Error("The uptime check did not return a request id.");
+  }
+
+  await wait(900);
+  for (let attempt = 0; attempt < 14; attempt += 1) {
+    const { data, error: collectError } = await client.rpc("collect_uptime_check", {
+      p_request_id: requestId,
+    });
+    if (collectError) throw new Error(collectError.message);
+    const payload = asRow(data);
+    if (payload.ready === true) {
+      if (payload.alreadyCollected) return { alreadyCollected: true };
+      return { status: typeof payload.status === "string" ? payload.status : undefined };
+    }
+    await wait(600);
+  }
+  throw new Error(
+    "The uptime check was queued but no response arrived within the wait window. The scheduled collector will record it if a response arrives.",
+  );
 }
 
 export async function getOverviewData(rangeDays = 30): Promise<OverviewData> {
