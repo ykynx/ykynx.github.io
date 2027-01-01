@@ -14,7 +14,7 @@ A private-owned personal website and Control Center. The public site is a fully 
 - Full-width muted background video in the hero with a dark readability overlay and artwork fallback when no video is present
 - Ten interface languages (English, Arabic with full RTL layout, French, Spanish, German, Russian, Japanese, Korean, Simplified Chinese and Turkish) with a language switcher in the header that remembers the visitor's choice; content written in the admin falls back to English
 - First-visit Enter screen that starts an uploaded song playlist, plays the tracks in order and loops, keeps playing across pages and exposes visible pause and mute controls
-- Media files dropped into `assets/` (any file name) are synced to `public/assets/` on build and picked up automatically for the hero video and music playlist; the site keeps working when the folder is empty
+- Media files dropped into `assets/` (any file name) are synced to `public/assets/` on build and picked up automatically for the hero video and music playlist; uploaded videos are transcoded to a lighter 720p/30fps MP4 when ffmpeg is available, and the site keeps working when the folder is empty
 - `/`, `/about`, `/projects`, `/projects/[slug]`, `/creative`, `/journal`, `/journal/[slug]`, `/contact`, `/404`
 - Desktop Pet as the only supplied project, with empty description, status, technologies, links, images and category. Nothing is invented.
 - The exact supplied social profiles: GitHub, YouTube, Twitch, Instagram, Discord and TikTok

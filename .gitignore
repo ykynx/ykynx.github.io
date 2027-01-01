@@ -3,6 +3,7 @@ node_modules
 .data
 out
 build
+public/assets
 .env
 .env.*
 !.env.example

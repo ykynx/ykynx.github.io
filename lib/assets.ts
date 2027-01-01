@@ -37,9 +37,9 @@ function encodePath(relativePath: string): string {
 }
 
 /**
- * Reads the files the owner uploads to assets/ (synced into public/assets by
- * the prebuild script) or directly to public/assets. Any file name works and
- * an empty or missing folder simply yields an empty manifest.
+ * Reads the files the prebuild script prepared in public/assets from the
+ * owner's uploads in assets/. Any file name works and an empty or missing
+ * folder simply yields an empty manifest.
  */
 export const getAssetManifest = cache((): AssetManifest => {
   const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
@@ -47,13 +47,12 @@ export const getAssetManifest = cache((): AssetManifest => {
     path.join(process.cwd(), "public", "assets"),
     path.join(process.cwd(), "assets"),
   ];
-  const files = new Map<string, string>();
+  let files: string[] = [];
   for (const directory of directories) {
     try {
       if (!fs.existsSync(directory)) continue;
-      for (const relative of walk(directory)) {
-        if (!files.has(relative)) files.set(relative, relative);
-      }
+      files = walk(directory);
+      if (files.length > 0) break;
     } catch (error) {
       console.warn(`Unable to read ${directory}; continuing without its media.`, error);
     }
@@ -61,7 +60,7 @@ export const getAssetManifest = cache((): AssetManifest => {
 
   const videos: string[] = [];
   const audio: string[] = [];
-  for (const relative of files.keys()) {
+  for (const relative of files) {
     const extension = path.extname(relative).toLowerCase();
     const url = `${basePath}/assets/${encodePath(relative)}`;
     if (VIDEO_EXTENSIONS.has(extension)) videos.push(url);
