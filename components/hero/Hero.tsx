@@ -83,6 +83,12 @@ export function Hero({
           ref={(node) => {
             if (node) node.muted = true;
           }}
+          onPlay={(event) => {
+            event.currentTarget.muted = true;
+          }}
+          onVolumeChange={(event) => {
+            if (!event.currentTarget.muted) event.currentTarget.muted = true;
+          }}
         >
           <source src={videoSrc} />
         </video>
@@ -91,8 +97,7 @@ export function Hero({
           <HeroFallback />
         </div>
       )}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-ink/55" />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(5,6,7,0.62)_0%,rgba(5,6,7,0.22)_38%,rgba(5,6,7,0.78)_80%,#050607_100%)]" />
+      <div className="hero-video-scrim pointer-events-none absolute inset-0 -z-10" />
 
       <div className="shell relative z-10 flex flex-1 flex-col justify-end pb-8 pt-32 md:justify-center md:pb-16 md:pt-28">
         <div className="pointer-events-none max-w-[760px]">
