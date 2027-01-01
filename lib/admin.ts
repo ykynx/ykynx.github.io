@@ -774,10 +774,27 @@ export async function requestSiteRebuild(): Promise<{ ok: boolean; message: stri
   try {
     const { data, error } = await client.functions.invoke("trigger-rebuild", { body: {} });
     if (error) {
+      let detail = error.message || "Unknown Edge Function error.";
+      const context = (error as { context?: unknown }).context;
+      if (context instanceof Response) {
+        try {
+          const responseText = await context.clone().text();
+          if (responseText) {
+            try {
+              const responseBody = JSON.parse(responseText) as { message?: unknown };
+              detail = typeof responseBody.message === "string" ? responseBody.message : responseText;
+            } catch {
+              detail = responseText;
+            }
+          }
+          detail = `HTTP ${context.status}: ${detail}`;
+        } catch {
+          // Keep the original Supabase Functions error when the response body is unavailable.
+        }
+      }
       return {
         ok: false,
-        message:
-          "Could not reach the trigger-rebuild Edge Function. Deploy supabase/functions/trigger-rebuild and set its GITHUB_TOKEN secret, or run the Deploy to GitHub Pages workflow manually.",
+        message: `Rebuild request failed: ${detail}`,
       };
     }
     const payload = asRow(data);
