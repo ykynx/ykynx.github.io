@@ -10,9 +10,9 @@ export function PageIntro({
   className,
 }: {
   index: string;
-  eyebrow: string;
+  eyebrow: React.ReactNode;
   title: React.ReactNode;
-  description?: string;
+  description?: React.ReactNode;
   children?: React.ReactNode;
   className?: string;
 }) {

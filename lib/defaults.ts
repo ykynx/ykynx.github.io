@@ -1,7 +1,7 @@
 import type { SiteSettings } from "./types";
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  ownerName: "Your Name",
+  ownerName: "Yanis",
   siteTitle: "Personal Universe",
   siteUrl: "https://ykynx.github.io",
   metaDescription:

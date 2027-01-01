@@ -5,8 +5,9 @@ import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PageIntro } from "@/components/public/PageIntro";
 import { EmptyState } from "@/components/public/EmptyState";
+import { LocalDate, T } from "@/components/i18n/LanguageProvider";
 import { getPublicPosts, getPublicSettings } from "@/lib/public-data";
-import { formatDate, truncate } from "@/lib/utils";
+import { truncate } from "@/lib/utils";
 import { ogImage } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,23 +33,24 @@ export default async function JournalPage() {
     <>
       <PageIntro
         index="04"
-        eyebrow="Journal"
+        eyebrow={<T k="journal.eyebrow" />}
         title={
           <>
-            Notes from <em className="italic">the making.</em>
+            <T k="journal.titleLead" /> <em className="italic"><T k="journal.titleEm" /></em>
           </>
         }
-        description="Occasional writing about process, ideas and the work behind the work."
+        description={<T k="journal.description" />}
       />
 
-      <section className="shell pb-28 md:pb-40" aria-label="Journal entries">
+      <section className="shell pb-28 md:pb-40" aria-labelledby="journal-list-title">
+        <h2 id="journal-list-title" className="sr-only"><T k="journal.aria" /></h2>
         {posts.length > 0 ? (
           <div className="border-t border-white/10">
             {posts.map((post, index) => (
               <Reveal key={post.id} delay={index * 0.04}>
                 <article className="group grid gap-4 border-b border-white/10 py-8 md:grid-cols-12 md:items-baseline md:gap-8 md:py-10">
                   <div className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-dim md:col-span-2">
-                    {formatDate(post.publishedAt || post.createdAt)}
+                    <LocalDate value={post.publishedAt || post.createdAt} />
                     <span className="mt-2 block text-ember">
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -65,13 +67,13 @@ export default async function JournalPage() {
                       )}
                     </Link>
                   </div>
-                  <div className="md:col-span-1 md:text-right">
+                  <div className="md:col-span-1 md:text-end">
                     <Link
                       href={`/journal/${post.slug}`}
-                      aria-label={`Read ${post.title}`}
+                      aria-label={post.title}
                       className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-paper/70 transition group-hover:border-ember group-hover:bg-ember group-hover:text-ink"
                     >
-                      <ArrowRight className="h-4 w-4" />
+                      <ArrowRight className="dir-flip h-4 w-4" />
                     </Link>
                   </div>
                 </article>
@@ -81,9 +83,9 @@ export default async function JournalPage() {
         ) : (
           <Reveal>
             <EmptyState
-              eyebrow="Journal"
-              title="No entries have been published yet."
-              description="When the owner writes and publishes a journal entry, it will appear here."
+              eyebrow={<T k="journal.emptyEyebrow" />}
+              title={<T k="journal.emptyTitle" />}
+              description={<T k="journal.emptyBody" />}
             />
           </Reveal>
         )}

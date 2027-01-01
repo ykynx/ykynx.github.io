@@ -4,10 +4,12 @@ import { useState } from "react";
 import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { isEmail } from "@/lib/utils";
+import { useI18n } from "../i18n/LanguageProvider";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 export function ContactForm() {
+  const { t } = useI18n();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -20,12 +22,12 @@ export function ContactForm() {
     event.preventDefault();
     if (!client) {
       setStatus("error");
-      setFeedback("The contact channel is not connected in this build.");
+      setFeedback(t("contact.formErrNotConnected"));
       return;
     }
     if (honeypot) {
       setStatus("sent");
-      setFeedback("Message received.");
+      setFeedback(t("contact.formReceived"));
       return;
     }
 
@@ -34,17 +36,17 @@ export function ContactForm() {
     const cleanMessage = message.trim();
     if (cleanName.length < 1 || cleanName.length > 120) {
       setStatus("error");
-      setFeedback("Please enter your name (up to 120 characters).");
+      setFeedback(t("contact.formErrName"));
       return;
     }
     if (!isEmail(cleanEmail)) {
       setStatus("error");
-      setFeedback("Please enter a valid email address.");
+      setFeedback(t("contact.formErrEmail"));
       return;
     }
     if (cleanMessage.length < 1 || cleanMessage.length > 5000) {
       setStatus("error");
-      setFeedback("Please write a message between 1 and 5,000 characters.");
+      setFeedback(t("contact.formErrMessage"));
       return;
     }
 
@@ -58,12 +60,12 @@ export function ContactForm() {
 
     if (error) {
       setStatus("error");
-      setFeedback("The message could not be sent. Please try again in a moment.");
+      setFeedback(t("contact.formErrSend"));
       return;
     }
 
     setStatus("sent");
-    setFeedback("Thank you — your message has been received.");
+    setFeedback(t("contact.formThanks"));
     setName("");
     setEmail("");
     setMessage("");
@@ -74,14 +76,14 @@ export function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-name" className="label">
-            Name
+            {t("contact.formName")}
           </label>
           <input
             id="contact-name"
             name="name"
             autoComplete="name"
             className="input"
-            placeholder="Your name"
+            placeholder={t("contact.formNamePlaceholder")}
             value={name}
             onChange={(event) => setName(event.target.value)}
             maxLength={120}
@@ -91,7 +93,7 @@ export function ContactForm() {
         </div>
         <div>
           <label htmlFor="contact-email" className="label">
-            Email
+            {t("contact.formEmail")}
           </label>
           <input
             id="contact-email"
@@ -112,26 +114,26 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="contact-message" className="label">
-          Message
+          {t("contact.formMessage")}
         </label>
         <textarea
           id="contact-message"
           name="message"
           className="textarea min-h-[11rem]"
-          placeholder="Write your message here…"
+          placeholder={t("contact.formMessagePlaceholder")}
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           maxLength={5000}
           required
           disabled={status === "sending"}
         />
-        <p className="mt-2 text-right font-mono text-[0.58rem] text-dim">
+        <p className="mt-2 text-end font-mono text-[0.58rem] text-dim">
           {message.length} / 5000
         </p>
       </div>
 
       <div className="sr-only" aria-hidden="true">
-        <label htmlFor="contact-website">Leave this field empty</label>
+        <label htmlFor="contact-website">{t("contact.formHoneypot")}</label>
         <input
           id="contact-website"
           name="website"
@@ -147,22 +149,22 @@ export function ContactForm() {
           {status === "sending" ? (
             <>
               <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
-              Sending
+              {t("contact.formSending")}
             </>
           ) : status === "sent" ? (
             <>
               <Check className="h-3.5 w-3.5" />
-              Message sent
+              {t("contact.formSent")}
             </>
           ) : (
             <>
-              Send message
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              {t("contact.formSend")}
+              <ArrowUpRight className="dir-flip h-3.5 w-3.5" />
             </>
           )}
         </button>
         <p className="max-w-xs text-xs leading-relaxed text-dim">
-          Your note is stored privately and is visible only to the site owner.
+          {t("contact.formPrivacy")}
         </p>
       </div>
 

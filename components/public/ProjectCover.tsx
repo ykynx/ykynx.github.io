@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import type { Project } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { useI18n } from "../i18n/LanguageProvider";
 
 export function ProjectCover({
   project,
@@ -13,6 +16,7 @@ export function ProjectCover({
   className?: string;
   priority?: boolean;
 }) {
+  const { t } = useI18n();
   const image = project.images[0];
   const number = String(index + 1).padStart(2, "0");
 
@@ -22,7 +26,7 @@ export function ProjectCover({
         <>
           <Image
             src={image}
-            alt={`${project.name} cover`}
+            alt={t("projects.coverAlt", { name: project.name })}
             fill
             priority={priority}
             sizes="(max-width: 768px) 100vw, 50vw"
@@ -64,11 +68,11 @@ export function ProjectCover({
             <circle cx="416" cy="92" r="5" fill="#ff5c35" />
           </svg>
 
-          <div className="absolute left-6 top-6 flex items-center gap-3">
+          <div className="absolute start-6 top-6 flex items-center gap-3">
             <span className="font-mono text-[0.62rem] tracking-[0.2em] text-ember">{number}</span>
             <span className="h-px w-8 bg-white/20" />
             <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-paper/45">
-              Project
+              {t("projects.label")}
             </span>
           </div>
 

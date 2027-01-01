@@ -1,10 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { BrandMark } from "./BrandMark";
+import { useI18n } from "./i18n/LanguageProvider";
 import { cn } from "@/lib/utils";
 
 function splitName(name: string): [string, string] {
   const words = name.trim().split(/\s+/).filter(Boolean);
-  if (words.length <= 1) return [words[0] || "Your Name", ""];
+  if (words.length <= 1) return [words[0] || "Yanis", ""];
   return [words.slice(0, -1).join(" "), words[words.length - 1]];
 }
 
@@ -19,11 +22,12 @@ export function Wordmark({
   markClassName?: string;
   compact?: boolean;
 }) {
+  const { t } = useI18n();
   const [first, last] = splitName(name);
   return (
     <Link
       href="/"
-      aria-label={`${name} — home`}
+      aria-label={t("footer.homeAria", { name })}
       className={cn("group inline-flex items-center gap-2.5 text-paper", className)}
     >
       <BrandMark

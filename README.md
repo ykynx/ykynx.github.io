@@ -11,7 +11,10 @@ A private-owned personal website and Control Center. The public site is a fully 
 ### Public website (static)
 
 - Editorial dark identity with a custom orbital wordmark, generated favicon and Open Graph image
-- Interactive Three.js / React Three Fiber hero sculpture with mouse parallax, cinematic entrance, mobile tuning, reduced-motion handling and a lightweight non-WebGL fallback
+- Full-width muted background video in the hero with a dark readability overlay and artwork fallback when no video is present
+- Ten interface languages (English, Arabic with full RTL layout, French, Spanish, German, Russian, Japanese, Korean, Simplified Chinese and Turkish) with a language switcher in the header that remembers the visitor's choice; content written in the admin falls back to English
+- First-visit Enter screen that starts an uploaded song playlist, plays the tracks in order and loops, keeps playing across pages and exposes visible pause and mute controls
+- Media files dropped into `assets/` (any file name) are synced to `public/assets/` on build and picked up automatically for the hero video and music playlist; the site keeps working when the folder is empty
 - `/`, `/about`, `/projects`, `/projects/[slug]`, `/creative`, `/journal`, `/journal/[slug]`, `/contact`, `/404`
 - Desktop Pet as the only supplied project, with empty description, status, technologies, links, images and category. Nothing is invented.
 - The exact supplied social profiles: GitHub, YouTube, Twitch, Instagram, Discord and TikTok
@@ -78,7 +81,9 @@ The repository is a GitHub user site (`ykynx.github.io`), so it is served from t
 
 Open https://ykynx.github.io/admin/login and sign in with the Supabase Auth user created above. No default or hard-coded credentials exist.
 
-The seeded owner name is **Your Name**, an editable placeholder because no real name was supplied. Replace it in **Content → Personal info** before publishing; the wordmark, hero title and metadata are generated from that field.
+The seeded owner name is **Yanis**. The wordmark, hero title, metadata and footer are generated from that field; change it any time in **Content → Personal information**.
+
+For an existing Supabase database, run [`supabase/update-existing-profiles.sql`](supabase/update-existing-profiles.sql) in SQL Editor. It adds any missing social profiles and changes the old **Your Name** placeholder to **Yanis** only when the value is still unchanged, preserving custom names. The scheduled site rebuild publishes the updated content within 15 minutes.
 
 ## Publishing model
 

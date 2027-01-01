@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
-import type { SiteSettings, SocialLink } from "@/lib/types";
+import type { SiteSettings, SectionKey, SocialLink } from "@/lib/types";
+import type { MessageKey } from "@/lib/i18n";
 import { NAV_SECTIONS } from "@/lib/defaults";
 import { Wordmark } from "./Wordmark";
 import { SocialLinks } from "./SocialLinks";
+import { useI18n } from "./i18n/LanguageProvider";
 
 export function SiteFooter({
   settings,
@@ -11,11 +15,17 @@ export function SiteFooter({
   settings: SiteSettings;
   socials: SocialLink[];
 }) {
+  const { t } = useI18n();
   const items = NAV_SECTIONS.filter((item) => settings.sections[item.key]);
   const year = new Date().getFullYear();
   const words = settings.ownerName.trim().split(/\s+/).filter(Boolean);
   const first = words.length > 1 ? words.slice(0, -1).join(" ") : settings.ownerName;
   const last = words.length > 1 ? words[words.length - 1] : "";
+  const navLabel = (key: SectionKey) => t(`nav.${key}` as MessageKey);
+  const contactLabel =
+    settings.contactLabel && settings.contactLabel.trim() !== "Contact"
+      ? settings.contactLabel
+      : t("nav.contact");
 
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-ink">
@@ -28,7 +38,7 @@ export function SiteFooter({
             </p>
             {settings.sections.contact && (
               <Link href="/contact" className="btn btn-outline mt-7">
-                {settings.contactLabel || "Contact"}
+                {contactLabel}
                 <span aria-hidden="true">↗</span>
               </Link>
             )}
@@ -36,12 +46,12 @@ export function SiteFooter({
 
           <div>
             <p className="font-mono text-[0.62rem] uppercase tracking-[0.22em] text-dim">
-              Navigate
+              {t("nav.navigate")}
             </p>
             <ul className="mt-5 space-y-3">
               <li>
                 <Link href="/" className="text-sm text-paper/75 transition hover:text-ember">
-                  Home
+                  {t("common.home")}
                 </Link>
               </li>
               {items.map((item) => (
@@ -50,7 +60,7 @@ export function SiteFooter({
                     href={item.href}
                     className="text-sm text-paper/75 transition hover:text-ember"
                   >
-                    {item.label}
+                    {navLabel(item.key)}
                   </Link>
                 </li>
               ))}
@@ -59,7 +69,7 @@ export function SiteFooter({
 
           <div>
             <p className="font-mono text-[0.62rem] uppercase tracking-[0.22em] text-dim">
-              Elsewhere
+              {t("nav.elsewhere")}
             </p>
             <SocialLinks links={socials} variant="list" className="mt-3" />
           </div>
@@ -81,13 +91,11 @@ export function SiteFooter({
         </div>
 
         <div className="flex flex-col gap-3 border-t border-white/10 py-6 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-dim sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {settings.ownerName}. All rights reserved.
-          </p>
+          <p>{t("footer.rights", { year, name: settings.ownerName })}</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>Independent digital universe</span>
+            <span>{t("footer.independent")}</span>
             <Link href="/admin/login" className="transition hover:text-paper">
-              Owner access
+              {t("footer.ownerAccess")}
             </Link>
           </div>
         </div>

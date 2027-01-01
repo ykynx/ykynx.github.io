@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Reveal } from "@/components/Reveal";
 import { PageIntro } from "@/components/public/PageIntro";
 import { SectionHeading } from "@/components/public/SectionHeading";
+import { T } from "@/components/i18n/LanguageProvider";
 import { getPublicGoals, getPublicSettings } from "@/lib/public-data";
 import type { Goal } from "@/lib/types";
 import { truncate } from "@/lib/utils";
@@ -36,31 +37,32 @@ export default async function AboutPage() {
 
   const groupedGoals = new Map<string, Goal[]>();
   for (const goal of goals) {
-    const category = goal.category.trim() || "Goals";
-    const bucket = groupedGoals.get(category) ?? [];
+    const category = goal.category.trim();
+    const bucketKey = category || "__default__";
+    const bucket = groupedGoals.get(bucketKey) ?? [];
     bucket.push(goal);
-    groupedGoals.set(category, bucket);
+    groupedGoals.set(bucketKey, bucket);
   }
 
   return (
     <>
       <PageIntro
         index="01"
-        eyebrow="About"
+        eyebrow={<T k="about.eyebrow" />}
         title={
           <>
-            The person behind <em className="italic">the work.</em>
+            <T k="about.titleLead" /> <em className="italic"><T k="about.titleEm" /></em>
           </>
         }
       >
-        <div className="mt-10 max-w-3xl border-l border-ember/70 pl-5 md:pl-7">
+        <div className="mt-10 max-w-3xl border-s border-ember/70 ps-5 md:ps-7">
           {settings.aboutIntro ? (
             <p className="font-serif text-[clamp(1.6rem,3.2vw,2.5rem)] leading-[1.18] tracking-[-0.02em] text-paper/90">
               {settings.aboutIntro}
             </p>
           ) : (
             <p className="text-sm leading-relaxed text-muted">
-              An introduction is being written here, in the owner&apos;s own words.
+              <T k="about.introPlaceholder" />
             </p>
           )}
         </div>
@@ -70,14 +72,13 @@ export default async function AboutPage() {
         <section className="shell pb-28 md:pb-40">
           <Reveal>
             <div className="panel relative overflow-hidden p-9 md:p-14">
-              <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/10" />
-              <p className="eyebrow">Unwritten</p>
+              <div className="pointer-events-none absolute -end-24 -top-24 h-72 w-72 rounded-full border border-white/10" />
+              <p className="eyebrow"><T k="about.unwritten" /></p>
               <h2 className="display mt-4 max-w-2xl text-balance text-[clamp(2.3rem,5vw,4rem)] text-paper">
-                This portrait will be written by its owner.
+                <T k="about.unwrittenTitle" />
               </h2>
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted">
-                Biography, interests, skills, philosophy and milestones appear here once they
-                are added. Nothing is assumed or invented in the meantime.
+                <T k="about.unwrittenBody" />
               </p>
             </div>
           </Reveal>
@@ -88,12 +89,12 @@ export default async function AboutPage() {
             <section className="shell pb-24 md:pb-32" aria-labelledby="biography-title">
               <div className="grid gap-12 border-t border-white/10 pt-12 lg:grid-cols-12 lg:gap-16">
                 <Reveal className="lg:col-span-4">
-                  <p className="eyebrow">Biography</p>
+                  <p className="eyebrow"><T k="about.biography" /></p>
                   <h2
                     id="biography-title"
                     className="display mt-4 text-[clamp(2.5rem,4.5vw,4.2rem)] text-paper"
                   >
-                    In their <em className="italic">own words.</em>
+                    <T k="about.bioTitleLead" /> <em className="italic"><T k="about.bioTitleEm" /></em>
                   </h2>
                 </Reveal>
                 <Reveal className="lg:col-span-8" delay={0.08}>
@@ -108,8 +109,8 @@ export default async function AboutPage() {
                     </div>
                   )}
                   {settings.philosophy && (
-                    <figure className="mt-12 border-l border-ember pl-6 md:pl-8">
-                      <p className="eyebrow">Philosophy</p>
+                    <figure className="mt-12 border-s border-ember ps-6 md:ps-8">
+                      <p className="eyebrow"><T k="about.philosophy" /></p>
                       <blockquote className="mt-4 font-serif text-[clamp(1.7rem,3.3vw,2.8rem)] leading-[1.15] tracking-[-0.02em] text-paper">
                         “{settings.philosophy}”
                       </blockquote>
@@ -125,7 +126,10 @@ export default async function AboutPage() {
               <div className="shell grid gap-14 lg:grid-cols-2 lg:gap-20">
                 {settings.interests.length > 0 && (
                   <Reveal>
-                    <SectionHeading eyebrow="Interests" title={<>Curiosities.</>} />
+                    <SectionHeading
+                      eyebrow={<T k="about.interests" />}
+                      title={<><T k="about.interestsTitle" /></>}
+                    />
                     <ul className="mt-9 flex flex-wrap gap-2.5">
                       {settings.interests.map((interest, index) => (
                         <li
@@ -141,7 +145,10 @@ export default async function AboutPage() {
 
                 {settings.skills.length > 0 && (
                   <Reveal delay={0.08}>
-                    <SectionHeading eyebrow="Skills" title={<>The toolkit.</>} />
+                    <SectionHeading
+                      eyebrow={<T k="about.skills" />}
+                      title={<><T k="about.skillsTitle" /></>}
+                    />
                     <ol className="mt-9 divide-y divide-white/10 border-y border-white/10">
                       {settings.skills.map((skill, index) => (
                         <li
@@ -167,19 +174,19 @@ export default async function AboutPage() {
             <section className="shell py-24 md:py-32" aria-labelledby="milestones-title">
               <Reveal>
                 <SectionHeading
-                  eyebrow="Milestones"
+                  eyebrow={<T k="about.milestones" />}
                   title={
                     <span id="milestones-title">
-                      Moments that <em className="italic">marked the way.</em>
+                      <T k="about.milestonesLead" /> <em className="italic"><T k="about.milestonesEm" /></em>
                     </span>
                   }
                 />
               </Reveal>
-              <div className="mt-14 border-l border-white/12 pl-6 md:pl-10">
+              <div className="mt-14 border-s border-white/12 ps-6 md:ps-10">
                 {settings.milestones.map((milestone, index) => (
                   <Reveal key={milestone.id} delay={index * 0.04}>
                     <div className="relative grid gap-3 border-b border-white/10 py-8 last:border-b-0 md:grid-cols-12">
-                      <span className="absolute -left-[1.72rem] top-[2.55rem] h-2 w-2 rounded-full bg-ember md:-left-[2.72rem]" />
+                      <span className="absolute top-[2.55rem] h-2 w-2 rounded-full bg-ember [inset-inline-start:-1.72rem] md:[inset-inline-start:-2.72rem]" />
                       <div className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ember md:col-span-2">
                         {milestone.year || "—"}
                       </div>
@@ -208,13 +215,13 @@ export default async function AboutPage() {
               <div className="shell">
                 <Reveal>
                   <SectionHeading
-                    eyebrow="Goals"
+                    eyebrow={<T k="about.goals" />}
                     title={
                       <span id="goals-title">
-                        Looking <em className="italic">forward.</em>
+                        <T k="about.goalsTitleLead" /> <em className="italic"><T k="about.goalsTitleEm" /></em>
                       </span>
                     }
-                    description="Written and published by the owner, in their own words."
+                    description={<T k="about.goalsDescription" />}
                   />
                 </Reveal>
 
@@ -223,7 +230,9 @@ export default async function AboutPage() {
                     <Reveal key={category} delay={groupIndex * 0.05}>
                       <div className="panel h-full p-7 md:p-9">
                         <div className="flex items-center justify-between gap-4">
-                          <p className="eyebrow">{category}</p>
+                          <p className="eyebrow">
+                            {category === "__default__" ? <T k="about.goals" /> : category}
+                          </p>
                           <span className="font-mono text-[0.6rem] text-dim">
                             {String(items.length).padStart(2, "0")}
                           </span>

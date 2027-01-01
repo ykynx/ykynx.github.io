@@ -1,6 +1,9 @@
+"use client";
+
 import { safeExternalUrl, cn } from "@/lib/utils";
 import type { SocialLink } from "@/lib/types";
 import { SocialIcon } from "./SocialIcon";
+import { useI18n } from "./i18n/LanguageProvider";
 
 export function SocialLinks({
   links,
@@ -11,6 +14,7 @@ export function SocialLinks({
   variant?: "pills" | "icons" | "list";
   className?: string;
 }) {
+  const { t } = useI18n();
   const visible = links
     .filter((link) => link.visible && safeExternalUrl(link.url))
     .sort((a, b) => a.sortOrder - b.sortOrder);
@@ -26,7 +30,7 @@ export function SocialLinks({
               href={link.url}
               target="_blank"
               rel="noopener noreferrer me"
-              aria-label={`${link.label} (opens in a new tab)`}
+              aria-label={t("social.openInNew", { label: link.label })}
               title={link.label}
               className="group flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/[0.025] text-paper/80 transition duration-300 hover:-translate-y-0.5 hover:border-ember/60 hover:bg-ember hover:text-ink"
             >
@@ -54,7 +58,7 @@ export function SocialLinks({
                 {link.label}
               </span>
               <span className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-dim transition group-hover:text-ember">
-                Open ↗
+                {t("social.open")}
               </span>
             </a>
           </li>
@@ -71,6 +75,7 @@ export function SocialLinks({
             href={link.url}
             target="_blank"
             rel="noopener noreferrer me"
+            aria-label={t("social.openInNew", { label: link.label })}
             className="link-underline text-[0.72rem] font-medium uppercase tracking-[0.15em] text-paper/70 transition hover:text-paper"
           >
             <SocialIcon platform={link.platform} className="h-3.5 w-3.5" />

@@ -10,7 +10,8 @@ import {
   fetchPublicProjectInBrowser,
 } from "@/lib/public-client-data";
 import type { JournalPost, Project } from "@/lib/types";
-import { formatDate, safeExternalUrl, safeMediaUrl } from "@/lib/utils";
+import { safeExternalUrl, safeMediaUrl } from "@/lib/utils";
+import { LocalDate, useI18n } from "../i18n/LanguageProvider";
 import { ProjectCover } from "./ProjectCover";
 
 type State =
@@ -25,6 +26,7 @@ type State =
  * into live Supabase lookups, so newly published content works before a rebuild.
  */
 export function RouteFallback({ children }: { children: React.ReactNode }) {
+  const { t } = useI18n();
   const [state, setState] = useState<State>({ kind: "checking" });
 
   useEffect(() => {
@@ -66,7 +68,7 @@ export function RouteFallback({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-[70svh] items-center justify-center pt-24">
         <div className="flex items-center gap-3 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted">
           <span className="h-2 w-2 animate-pulse rounded-full bg-ember" />
-          Locating page
+          {t("notFound.locating")}
         </div>
       </div>
     );
@@ -84,6 +86,7 @@ export function RouteFallback({ children }: { children: React.ReactNode }) {
 }
 
 function ProjectFallback({ project }: { project: Project }) {
+  const { t } = useI18n();
   const links = project.externalLinks.filter((link) => safeExternalUrl(link.url));
   return (
     <article className="pb-24 pt-32 md:pb-36 md:pt-40">
@@ -92,13 +95,13 @@ function ProjectFallback({ project }: { project: Project }) {
           href="/projects"
           className="link-underline font-mono text-[0.64rem] uppercase tracking-[0.2em] text-muted transition hover:text-paper"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          All projects
+          <ArrowLeft className="dir-flip h-3.5 w-3.5" />
+          {t("projects.all")}
         </Link>
 
         <header className="mt-10 grid gap-8 border-b border-white/10 pb-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="eyebrow text-ember">Project</p>
+            <p className="eyebrow text-ember">{t("projects.label")}</p>
             <h1 className="display mt-5 text-balance text-[clamp(3.8rem,10vw,9rem)] text-paper">
               {project.name}
               <span className="text-ember">.</span>
@@ -114,8 +117,8 @@ function ProjectFallback({ project }: { project: Project }) {
                   rel="noopener noreferrer"
                   className={index === 0 ? "btn btn-primary" : "btn btn-outline"}
                 >
-                  {link.label || "Open project"}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  {link.label || t("projects.openProject")}
+                  <ArrowUpRight className="dir-flip h-3.5 w-3.5" />
                 </a>
               ))}
             </div>
@@ -128,7 +131,7 @@ function ProjectFallback({ project }: { project: Project }) {
               project={project}
               className="aspect-[16/10] rounded-[1.5rem] border border-white/10"
             />
-            <p className="eyebrow mt-12">About this project</p>
+            <p className="eyebrow mt-12">{t("projects.about")}</p>
             {project.description ? (
               <div className="prose-universe mt-6">
                 {project.description
@@ -140,7 +143,7 @@ function ProjectFallback({ project }: { project: Project }) {
               </div>
             ) : (
               <p className="mt-6 max-w-xl text-[1rem] leading-relaxed text-muted">
-                A description for this project has not been added yet.
+                {t("projects.noDescriptionShort")}
               </p>
             )}
           </div>
@@ -149,7 +152,7 @@ function ProjectFallback({ project }: { project: Project }) {
               {project.category && (
                 <div className="grid grid-cols-[7rem_1fr] gap-4 py-4">
                   <dt className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-dim">
-                    Category
+                    {t("projects.category")}
                   </dt>
                   <dd className="text-sm text-paper/80">{project.category}</dd>
                 </div>
@@ -157,7 +160,7 @@ function ProjectFallback({ project }: { project: Project }) {
               {project.status && (
                 <div className="grid grid-cols-[7rem_1fr] gap-4 py-4">
                   <dt className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-dim">
-                    Status
+                    {t("projects.status")}
                   </dt>
                   <dd className="text-sm text-paper/80">{project.status}</dd>
                 </div>
@@ -165,7 +168,7 @@ function ProjectFallback({ project }: { project: Project }) {
             </dl>
             {project.technologies.length > 0 && (
               <div className="mt-8">
-                <p className="eyebrow">Technologies</p>
+                <p className="eyebrow">{t("projects.technologies")}</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {project.technologies.map((technology, index) => (
                     <li
@@ -186,6 +189,7 @@ function ProjectFallback({ project }: { project: Project }) {
 }
 
 function PostFallback({ post }: { post: JournalPost }) {
+  const { t } = useI18n();
   const cover = post.coverImage ? safeMediaUrl(post.coverImage) : null;
   return (
     <article className="pb-28 pt-32 md:pb-40 md:pt-40">
@@ -194,12 +198,12 @@ function PostFallback({ post }: { post: JournalPost }) {
           href="/journal"
           className="link-underline font-mono text-[0.64rem] uppercase tracking-[0.2em] text-muted transition hover:text-paper"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          All entries
+          <ArrowLeft className="dir-flip h-3.5 w-3.5" />
+          {t("journal.all")}
         </Link>
         <header className="mx-auto mt-12 max-w-4xl text-center">
           <time className="font-mono text-[0.64rem] uppercase tracking-[0.2em] text-ember">
-            {formatDate(post.publishedAt || post.createdAt)}
+            <LocalDate value={post.publishedAt || post.createdAt} />
           </time>
           <h1 className="display mt-6 text-balance text-[clamp(3rem,8vw,6.8rem)] text-paper">
             {post.title}
@@ -219,7 +223,7 @@ function PostFallback({ post }: { post: JournalPost }) {
           {post.body.trim() ? (
             <ReactMarkdown>{post.body}</ReactMarkdown>
           ) : (
-            <p className="text-muted">This entry has no body text yet.</p>
+            <p className="text-muted">{t("journal.noBody")}</p>
           )}
         </div>
       </div>

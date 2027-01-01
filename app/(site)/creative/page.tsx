@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PageIntro } from "@/components/public/PageIntro";
 import { EmptyState } from "@/components/public/EmptyState";
+import { T } from "@/components/i18n/LanguageProvider";
 import { getPublicCreative, getPublicSettings } from "@/lib/public-data";
 import { safeExternalUrl, safeMediaUrl, truncate } from "@/lib/utils";
 import { ogImage } from "@/lib/seo";
@@ -32,16 +33,17 @@ export default async function CreativePage() {
     <>
       <PageIntro
         index="03"
-        eyebrow="Creative"
+        eyebrow={<T k="creative.eyebrow" />}
         title={
           <>
-            Experiments <em className="italic">without a brief.</em>
+            <T k="creative.titleLead" /> <em className="italic"><T k="creative.titleEm" /></em>
           </>
         }
-        description="A visual studio for ideas that do not need to justify themselves. New pieces appear here as they are made."
+        description={<T k="creative.description" />}
       />
 
-      <section className="shell pb-28 md:pb-40" aria-label="Creative works">
+      <section className="shell pb-28 md:pb-40" aria-labelledby="creative-list-title">
+        <h2 id="creative-list-title" className="sr-only"><T k="creative.aria" /></h2>
         {works.length > 0 ? (
           <div className="grid gap-x-7 gap-y-16 md:grid-cols-2">
             {works.map((work, index) => {
@@ -63,12 +65,12 @@ export default async function CreativePage() {
                         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,rgba(188,235,255,0.12),transparent_34%),radial-gradient(circle_at_25%_70%,rgba(255,92,53,0.14),transparent_38%)]" />
                         <div className="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/15" />
                         <div className="absolute left-1/2 top-1/2 h-32 w-72 -translate-x-1/2 -translate-y-1/2 rotate-[-28deg] rounded-full border border-ember/50" />
-                        <span className="absolute bottom-6 left-6 font-serif text-[clamp(2rem,4vw,3.4rem)] leading-none text-paper/80">
+                        <span className="absolute bottom-6 start-6 font-serif text-[clamp(2rem,4vw,3.4rem)] leading-none text-paper/80">
                           {work.title}
                         </span>
                       </>
                     )}
-                    <span className="absolute right-5 top-5 font-mono text-[0.6rem] tracking-[0.2em] text-paper/60">
+                    <span className="absolute end-5 top-5 font-mono text-[0.6rem] tracking-[0.2em] text-paper/60">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
@@ -85,7 +87,7 @@ export default async function CreativePage() {
                     </div>
                     {link && (
                       <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-paper/70 transition group-hover:rotate-45 group-hover:border-ember group-hover:bg-ember group-hover:text-ink">
-                        <ArrowUpRight className="h-4 w-4" />
+                        <ArrowUpRight className="dir-flip h-4 w-4" />
                       </span>
                     )}
                   </div>
@@ -113,9 +115,9 @@ export default async function CreativePage() {
         ) : (
           <Reveal>
             <EmptyState
-              eyebrow="Creative studio"
-              title="The studio is quiet for now."
-              description="Creative experiments will appear here once the owner publishes them. Nothing is added on their behalf."
+              eyebrow={<T k="creative.emptyEyebrow" />}
+              title={<T k="creative.emptyTitle" />}
+              description={<T k="creative.emptyBody" />}
             />
           </Reveal>
         )}

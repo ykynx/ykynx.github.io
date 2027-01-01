@@ -4,17 +4,28 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import type { SiteSettings, SocialLink } from "@/lib/types";
-import { HeroStage } from "./HeroStage";
+import { DEFAULT_SETTINGS } from "@/lib/defaults";
+import { HeroFallback } from "./HeroFallback";
 import { SocialLinks } from "../SocialLinks";
+import { useI18n } from "../i18n/LanguageProvider";
 
 function nameLines(name: string): [string, string] {
   const words = name.trim().split(/\s+/).filter(Boolean);
-  if (words.length <= 1) return [words[0] || "Your Name", ""];
+  if (words.length <= 1) return [words[0] || "Yanis", ""];
   return [words.slice(0, -1).join(" "), words[words.length - 1]];
 }
 
-export function Hero({ settings, socials }: { settings: SiteSettings; socials: SocialLink[] }) {
+export function Hero({
+  settings,
+  socials,
+  videoSrc,
+}: {
+  settings: SiteSettings;
+  socials: SocialLink[];
+  videoSrc?: string | null;
+}) {
   const reducedMotion = useReducedMotion() ?? false;
+  const { t } = useI18n();
   const [first, last] = nameLines(settings.ownerName);
   const ease = [0.22, 1, 0.36, 1] as const;
   const exploreHref = settings.sections.projects
@@ -27,6 +38,23 @@ export function Hero({ settings, socials }: { settings: SiteSettings; socials: S
           ? "/journal"
           : "#discover";
 
+  const eyebrow =
+    !settings.heroEyebrow || settings.heroEyebrow.trim() === DEFAULT_SETTINGS.heroEyebrow
+      ? t("home.heroFallbackEyebrow")
+      : settings.heroEyebrow;
+  const descriptor =
+    !settings.heroDescriptor || settings.heroDescriptor.trim() === DEFAULT_SETTINGS.heroDescriptor
+      ? t("home.heroFallbackDescriptor")
+      : settings.heroDescriptor;
+  const exploreLabel =
+    !settings.exploreLabel || settings.exploreLabel.trim() === DEFAULT_SETTINGS.exploreLabel
+      ? t("home.explore")
+      : settings.exploreLabel;
+  const contactLabel =
+    !settings.contactLabel || settings.contactLabel.trim() === DEFAULT_SETTINGS.contactLabel
+      ? t("nav.contact")
+      : settings.contactLabel;
+
   const enter = (delay: number) =>
     reducedMotion
       ? {}
@@ -38,19 +66,38 @@ export function Hero({ settings, socials }: { settings: SiteSettings; socials: S
 
   return (
     <section
-      aria-label="Introduction"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden"
+      aria-label={t("home.heroAria")}
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink"
     >
-      <div className="hero-vignette pointer-events-none absolute inset-0 -z-20" />
-      <div className="absolute inset-0 -z-10 opacity-90">
-        <HeroStage />
-      </div>
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(5,6,7,0.25)_0%,rgba(5,6,7,0.05)_35%,rgba(5,6,7,0.72)_78%,#050607_100%)] md:bg-[linear-gradient(90deg,rgba(5,6,7,0.88)_0%,rgba(5,6,7,0.46)_38%,rgba(5,6,7,0.02)_70%)]" />
+      {videoSrc ? (
+        <video
+          className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          tabIndex={-1}
+          disablePictureInPicture
+          ref={(node) => {
+            if (node) node.muted = true;
+          }}
+        >
+          <source src={videoSrc} />
+        </video>
+      ) : (
+        <div className="pointer-events-none absolute inset-0 -z-20 opacity-80" aria-hidden="true">
+          <HeroFallback />
+        </div>
+      )}
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-ink/55" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(5,6,7,0.62)_0%,rgba(5,6,7,0.22)_38%,rgba(5,6,7,0.78)_80%,#050607_100%)]" />
 
       <div className="shell relative z-10 flex flex-1 flex-col justify-end pb-8 pt-32 md:justify-center md:pb-16 md:pt-28">
-        <div className="max-w-[760px] pointer-events-none">
+        <div className="pointer-events-none max-w-[760px]">
           <motion.p {...enter(0.15)} className="eyebrow text-paper/60">
-            {settings.heroEyebrow || "Personal digital universe"}
+            {eyebrow}
           </motion.p>
 
           <h1 className="display mt-7 text-paper text-[clamp(4.2rem,12.8vw,11.4rem)] md:text-[clamp(5.2rem,9.6vw,10.4rem)]">
@@ -59,7 +106,7 @@ export function Hero({ settings, socials }: { settings: SiteSettings; socials: S
               {!last && <span className="text-ember">.</span>}
             </motion.span>
             {last ? (
-              <motion.span {...enter(0.37)} className="block pl-[0.07em] italic text-paper">
+              <motion.span {...enter(0.37)} className="block ps-[0.07em] italic text-paper">
                 {last}
                 <span className="not-italic text-ember">.</span>
               </motion.span>
@@ -70,8 +117,7 @@ export function Hero({ settings, socials }: { settings: SiteSettings; socials: S
             {...enter(0.5)}
             className="mt-7 max-w-[31rem] text-pretty text-[1.02rem] leading-relaxed text-paper/68 md:text-[1.1rem]"
           >
-            {settings.heroDescriptor ||
-              "A living archive of work, experiments and ideas."}
+            {descriptor}
           </motion.p>
 
           <motion.div
@@ -79,12 +125,12 @@ export function Hero({ settings, socials }: { settings: SiteSettings; socials: S
             className="pointer-events-auto mt-9 flex flex-wrap items-center gap-3"
           >
             <Link href={exploreHref} className="btn btn-primary">
-              {settings.exploreLabel || "Explore"}
-              <ArrowRight className="h-3.5 w-3.5" />
+              {exploreLabel}
+              <ArrowRight className="dir-flip h-3.5 w-3.5" />
             </Link>
             {settings.sections.contact && (
               <Link href="/contact" className="btn btn-outline backdrop-blur-sm">
-                {settings.contactLabel || "Contact"}
+                {contactLabel}
               </Link>
             )}
           </motion.div>
@@ -101,7 +147,7 @@ export function Hero({ settings, socials }: { settings: SiteSettings; socials: S
             <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 transition group-hover:border-ember group-hover:text-ember">
               <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
             </span>
-            Scroll to explore
+            {t("home.scrollExplore")}
           </a>
           <div className="hidden sm:block">
             <SocialLinks links={socials} variant="icons" />

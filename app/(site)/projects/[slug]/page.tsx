@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { ProjectCover } from "@/components/public/ProjectCover";
+import { T } from "@/components/i18n/LanguageProvider";
 import {
   getPublicProjectBySlug,
   getPublicProjects,
@@ -76,20 +77,19 @@ export default async function ProjectPage({ params }: PageProps) {
             href="/projects"
             className="link-underline font-mono text-[0.64rem] uppercase tracking-[0.2em] text-muted transition hover:text-paper"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            All projects
+            <ArrowLeft className="dir-flip h-3.5 w-3.5" />
+            <T k="projects.all" />
           </Link>
-          <p className="eyebrow mt-12">Project archive</p>
+          <p className="eyebrow mt-12"><T k="home.projectArchive" /></p>
           <h1 className="display mt-5 max-w-3xl text-balance text-[clamp(3.2rem,8vw,6.6rem)] text-paper">
-            The first project is being <em className="italic">prepared.</em>
+            <T k="projects.indexEmptyTitleLead" /> <em className="italic"><T k="projects.indexEmptyTitleEm" /></em>
           </h1>
           <p className="mt-6 max-w-xl text-[1rem] leading-relaxed text-muted">
-            No projects are published yet. When the owner publishes one, it will appear here
-            with only the details they choose to share.
+            <T k="projects.indexEmptyBody" />
           </p>
           <Link href="/projects" className="btn btn-outline mt-9">
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to projects
+            <ArrowLeft className="dir-flip h-3.5 w-3.5" />
+            <T k="projects.back" />
           </Link>
         </div>
       </section>
@@ -110,17 +110,17 @@ export default async function ProjectPage({ params }: PageProps) {
           href="/projects"
           className="link-underline font-mono text-[0.64rem] uppercase tracking-[0.2em] text-muted transition hover:text-paper"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          All projects
+          <ArrowLeft className="dir-flip h-3.5 w-3.5" />
+          <T k="projects.all" />
         </Link>
 
         <header className="mt-10 grid gap-10 border-b border-white/10 pb-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.62rem] uppercase tracking-[0.2em]">
               <span className="text-ember">
-                Project {String(Math.max(projectIndex, 0) + 1).padStart(2, "0")}
+                <T k="projects.label" /> {String(Math.max(projectIndex, 0) + 1).padStart(2, "0")}
               </span>
-              {project.featured && <span className="text-paper/70">Featured</span>}
+              {project.featured && <span className="text-paper/70"><T k="projects.featured" /></span>}
               {project.category && <span className="text-paper/60">{project.category}</span>}
               {project.status && <span className="text-paper/60">{project.status}</span>}
             </div>
@@ -140,8 +140,8 @@ export default async function ProjectPage({ params }: PageProps) {
                   rel="noopener noreferrer"
                   className={index === 0 ? "btn btn-primary" : "btn btn-outline"}
                 >
-                  {link.label || "Open project"}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  {link.label || <T k="projects.openProject" />}
+                  <ArrowUpRight className="dir-flip h-3.5 w-3.5" />
                 </a>
               ))}
             </div>
@@ -155,7 +155,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] border border-white/10 bg-slate">
                   <Image
                     src={coverImage}
-                    alt={`${project.name} image`}
+                    alt={project.name}
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 66vw"
@@ -172,7 +172,7 @@ export default async function ProjectPage({ params }: PageProps) {
             </Reveal>
 
             <Reveal className="mt-12" delay={0.06}>
-              <p className="eyebrow">About this project</p>
+              <p className="eyebrow"><T k="projects.about" /></p>
               {project.description ? (
                 <div className="prose-universe mt-6">
                   {project.description
@@ -184,8 +184,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 </div>
               ) : (
                 <p className="mt-6 max-w-xl text-[1rem] leading-relaxed text-muted">
-                  A description for this project has not been added yet. Its owner will
-                  publish more detail here when they are ready.
+                  <T k="projects.noDescription" />
                 </p>
               )}
             </Reveal>
@@ -197,7 +196,7 @@ export default async function ProjectPage({ params }: PageProps) {
                     <div className="relative aspect-[4/3] overflow-hidden rounded-[1.2rem] border border-white/10 bg-slate">
                       <Image
                         src={image}
-                        alt={`${project.name} image ${index + 2}`}
+                        alt={project.name}
                         fill
                         sizes="(max-width: 640px) 100vw, 33vw"
                         className="object-cover"
@@ -215,7 +214,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 {project.category && (
                   <div className="grid grid-cols-[7rem_1fr] gap-4 py-4">
                     <dt className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-dim">
-                      Category
+                      <T k="projects.category" />
                     </dt>
                     <dd className="text-sm text-paper/80">{project.category}</dd>
                   </div>
@@ -223,22 +222,24 @@ export default async function ProjectPage({ params }: PageProps) {
                 {project.status && (
                   <div className="grid grid-cols-[7rem_1fr] gap-4 py-4">
                     <dt className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-dim">
-                      Status
+                      <T k="projects.status" />
                     </dt>
                     <dd className="text-sm text-paper/80">{project.status}</dd>
                   </div>
                 )}
                 <div className="grid grid-cols-[7rem_1fr] gap-4 py-4">
                   <dt className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-dim">
-                    Featured
+                    <T k="projects.featured" />
                   </dt>
-                  <dd className="text-sm text-paper/80">{project.featured ? "Yes" : "No"}</dd>
+                  <dd className="text-sm text-paper/80">
+                    {project.featured ? <T k="projects.yes" /> : <T k="projects.no" />}
+                  </dd>
                 </div>
               </dl>
 
               {project.technologies.length > 0 && (
                 <div className="mt-8">
-                  <p className="eyebrow">Technologies</p>
+                  <p className="eyebrow"><T k="projects.technologies" /></p>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {project.technologies.map((technology, index) => (
                       <li
@@ -254,7 +255,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
               {validLinks.length > 0 && (
                 <div className="mt-8">
-                  <p className="eyebrow">Links</p>
+                  <p className="eyebrow"><T k="projects.links" /></p>
                   <ul className="mt-4 space-y-2">
                     {validLinks.map((link, index) => (
                       <li key={`${link.url}-${index}`}>
@@ -265,7 +266,7 @@ export default async function ProjectPage({ params }: PageProps) {
                           className="link-underline inline-flex text-sm text-paper/80 hover:text-paper"
                         >
                           {link.label || link.url}
-                          <ArrowUpRight className="h-3.5 w-3.5" />
+                          <ArrowUpRight className="dir-flip h-3.5 w-3.5" />
                         </a>
                       </li>
                     ))}
@@ -278,7 +279,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
         {nextProject && (
           <div className="mt-24 border-t border-white/10 pt-10">
-            <p className="eyebrow">Next project</p>
+            <p className="eyebrow"><T k="projects.next" /></p>
             <Link
               href={`/projects/${nextProject.slug}`}
               className="group mt-5 flex flex-wrap items-end justify-between gap-6"
@@ -287,7 +288,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 {nextProject.name}
               </span>
               <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 transition group-hover:border-ember group-hover:bg-ember group-hover:text-ink">
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="dir-flip h-4 w-4" />
               </span>
             </Link>
           </div>

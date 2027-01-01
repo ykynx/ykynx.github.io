@@ -10,10 +10,10 @@ export function SectionHeading({
   align = "left",
   className,
 }: {
-  eyebrow: string;
+  eyebrow: React.ReactNode;
   title: React.ReactNode;
-  description?: string;
-  action?: { label: string; href: string };
+  description?: React.ReactNode;
+  action?: { label: React.ReactNode; href: string };
   align?: "left" | "center";
   className?: string;
 }) {
@@ -39,7 +39,7 @@ export function SectionHeading({
       {action && (
         <Link href={action.href} className="link-underline shrink-0 text-sm text-paper">
           {action.label}
-          <ArrowRight className="h-3.5 w-3.5" />
+          <ArrowRight className="dir-flip h-3.5 w-3.5" />
         </Link>
       )}
     </div>

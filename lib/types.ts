@@ -1,5 +1,10 @@
 export type SectionKey = "about" | "projects" | "creative" | "journal" | "contact";
 
+export interface AssetManifest {
+  videos: string[];
+  audio: string[];
+}
+
 export interface Milestone {
   id: string;
   year: string;

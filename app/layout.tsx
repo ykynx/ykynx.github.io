@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, JetBrains_Mono, Manrope } from "next/font/google";
+import {
+  Instrument_Serif,
+  JetBrains_Mono,
+  Manrope,
+  Noto_Sans_Arabic,
+} from "next/font/google";
 import { getPublicSettings } from "@/lib/public-data";
 import { BASE_PATH, SITE_URL } from "@/lib/supabase";
 import { ogImage } from "@/lib/seo";
@@ -25,6 +30,12 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const arabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-arabic",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -35,10 +46,7 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicSettings();
-  const title =
-    settings.ownerName === "Your Name"
-      ? settings.siteTitle
-      : `${settings.ownerName} — ${settings.siteTitle}`;
+  const title = `${settings.ownerName} — ${settings.siteTitle}`;
   const siteUrl = (settings.siteUrl || SITE_URL).replace(/\/+$/, "");
 
   return {
@@ -87,7 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${instrument.variable} ${manrope.variable} ${jetbrains.variable}`}
+      className={`${instrument.variable} ${manrope.variable} ${jetbrains.variable} ${arabic.variable}`}
     >
       <body>{children}</body>
     </html>
