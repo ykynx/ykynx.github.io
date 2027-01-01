@@ -1,4 +1,4 @@
--- Personal Universe — Supabase schema, security policies, analytics and monitoring.
+-- Ace is cool — Supabase schema, security policies, analytics and monitoring.
 -- Run this whole file once in Supabase → SQL Editor.
 -- It creates no administrator account. Create the owner in Authentication → Users,
 -- keep public sign-ups disabled, and sign in at /admin/login.
@@ -22,7 +22,7 @@ values (
   1,
   $json${
     "ownerName": "Yanis",
-    "siteTitle": "Personal Universe",
+    "siteTitle": "Ace is cool",
     "siteUrl": "https://ykynx.github.io",
     "metaDescription": "A personal digital universe: selected work, experiments, writing and a living portrait, written and shaped by its owner.",
     "heroEyebrow": "Personal digital universe",

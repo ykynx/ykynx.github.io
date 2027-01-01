@@ -67,6 +67,7 @@ function milestonesArray(value: unknown): Milestone[] {
 export function normalizeSettings(raw: unknown): SiteSettings {
   const source = raw && typeof raw === "object" ? (raw as Row) : {};
   const ownerName = text(source.ownerName, DEFAULT_SETTINGS.ownerName).trim();
+  const siteTitle = text(source.siteTitle, DEFAULT_SETTINGS.siteTitle).trim();
   const rawSections =
     source.sections && typeof source.sections === "object" ? (source.sections as Row) : {};
   const sections = { ...DEFAULT_SETTINGS.sections };
@@ -77,7 +78,8 @@ export function normalizeSettings(raw: unknown): SiteSettings {
   return {
     ownerName:
       !ownerName || ownerName === "Your Name" ? DEFAULT_SETTINGS.ownerName : ownerName,
-    siteTitle: text(source.siteTitle, DEFAULT_SETTINGS.siteTitle).trim() || DEFAULT_SETTINGS.siteTitle,
+    siteTitle:
+      !siteTitle || siteTitle === "Personal Universe" ? DEFAULT_SETTINGS.siteTitle : siteTitle,
     siteUrl: text(source.siteUrl, DEFAULT_SETTINGS.siteUrl),
     metaDescription: text(source.metaDescription, DEFAULT_SETTINGS.metaDescription),
     heroEyebrow: text(source.heroEyebrow, DEFAULT_SETTINGS.heroEyebrow),

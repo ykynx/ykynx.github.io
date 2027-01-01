@@ -261,6 +261,7 @@ const en = {
   "music.pause": "Pause music",
   "music.play": "Play music",
   "music.mute": "Mute music",
+  "music.next": "Next song",
   "music.unmute": "Unmute music",
 };
 
@@ -493,6 +494,7 @@ const ar: Record<MessageKey, Message> = {
   "music.pause": "إيقاف الموسيقى مؤقتًا",
   "music.play": "تشغيل الموسيقى",
   "music.mute": "كتم الموسيقى",
+  "music.next": "الأغنية التالية",
   "music.unmute": "إلغاء كتم الموسيقى",
 };
 
@@ -706,6 +708,7 @@ const fr: Record<MessageKey, Message> = {
   "music.pause": "Mettre la musique en pause",
   "music.play": "Lire la musique",
   "music.mute": "Couper le son",
+  "music.next": "Chanson suivante",
   "music.unmute": "Rétablir le son",
 };
 
@@ -918,6 +921,7 @@ const es: Record<MessageKey, Message> = {
   "music.pause": "Pausar música",
   "music.play": "Reproducir música",
   "music.mute": "Silenciar música",
+  "music.next": "Siguiente canción",
   "music.unmute": "Activar sonido",
 };
 
@@ -1134,6 +1138,7 @@ const de: Record<MessageKey, Message> = {
   "music.pause": "Musik pausieren",
   "music.play": "Musik abspielen",
   "music.mute": "Musik stummschalten",
+  "music.next": "Nächster Titel",
   "music.unmute": "Ton einschalten",
 };
 
@@ -1361,6 +1366,7 @@ const ru: Record<MessageKey, Message> = {
   "music.pause": "Поставить музыку на паузу",
   "music.play": "Включить музыку",
   "music.mute": "Выключить звук",
+  "music.next": "Следующая песня",
   "music.unmute": "Включить звук",
 };
 
@@ -1568,6 +1574,7 @@ const ja: Record<MessageKey, Message> = {
   "music.pause": "音楽を一時停止",
   "music.play": "音楽を再生",
   "music.mute": "音楽をミュート",
+  "music.next": "次の曲",
   "music.unmute": "ミュートを解除",
 };
 
@@ -1775,6 +1782,7 @@ const ko: Record<MessageKey, Message> = {
   "music.pause": "음악 일시정지",
   "music.play": "음악 재생",
   "music.mute": "음악 음소거",
+  "music.next": "다음 곡",
   "music.unmute": "음소거 해제",
 };
 
@@ -1973,6 +1981,7 @@ const zh: Record<MessageKey, Message> = {
   "music.pause": "暂停音乐",
   "music.play": "播放音乐",
   "music.mute": "静音",
+  "music.next": "下一首",
   "music.unmute": "取消静音",
 };
 
@@ -2180,6 +2189,7 @@ const tr: Record<MessageKey, Message> = {
   "music.pause": "Müziği duraklat",
   "music.play": "Müziği çal",
   "music.mute": "Sesi kapat",
+  "music.next": "Sonraki şarkı",
   "music.unmute": "Sesi aç",
 };
 

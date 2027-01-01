@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Pause, Play, SkipForward, Volume2, VolumeX } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { useI18n } from "./i18n/LanguageProvider";
 
@@ -97,6 +97,12 @@ export function AudioExperience({ tracks }: { tracks: string[] }) {
     setMuted(audio.muted);
   };
 
+  const nextTrack = () => {
+    if (tracks.length === 0) return;
+    errorCount.current = 0;
+    startTrack(trackIndex + 1);
+  };
+
   const handleEnded = () => {
     errorCount.current = 0;
     startTrack(trackIndex + 1);
@@ -179,6 +185,15 @@ export function AudioExperience({ tracks }: { tracks: string[] }) {
             className="flex h-10 w-10 items-center justify-center rounded-full bg-paper text-ink transition hover:bg-ember"
           >
             {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+          </button>
+          <button
+            type="button"
+            onClick={nextTrack}
+            aria-label={t("music.next")}
+            title={t("music.next")}
+            className="flex h-10 w-10 items-center justify-center rounded-full text-paper/75 transition hover:bg-white/[0.06] hover:text-paper"
+          >
+            <SkipForward className="h-4 w-4" />
           </button>
           <button
             type="button"

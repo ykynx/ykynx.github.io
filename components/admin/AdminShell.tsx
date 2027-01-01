@@ -285,7 +285,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               Control Center
             </span>
             <span className="block font-mono text-[0.52rem] uppercase tracking-[0.2em] text-dim">
-              Personal Universe
+              Ace is cool
             </span>
           </span>
         </Link>

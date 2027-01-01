@@ -1,4 +1,4 @@
-# Personal Universe
+# Ace is cool
 
 A private-owned personal website and Control Center. The public site is a fully static Next.js export designed for GitHub Pages; the private admin, database, authentication, media storage, analytics and monitoring run on Supabase.
 

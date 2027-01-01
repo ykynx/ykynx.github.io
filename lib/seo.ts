@@ -14,7 +14,7 @@ export function ogImage(alt: string) {
   ];
 }
 
-export const DEFAULT_OG_ALT = "Personal Universe — a personal digital universe";
+export const DEFAULT_OG_ALT = "Ace is cool — a personal digital universe";
 
 export function canonicalUrl(path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;

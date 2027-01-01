@@ -2,7 +2,7 @@ import type { SiteSettings } from "./types";
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   ownerName: "Yanis",
-  siteTitle: "Personal Universe",
+  siteTitle: "Ace is cool",
   siteUrl: "https://ykynx.github.io",
   metaDescription:
     "A personal digital universe: selected work, experiments, writing and a living portrait, written and shaped by its owner.",
