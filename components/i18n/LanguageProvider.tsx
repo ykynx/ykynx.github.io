@@ -64,6 +64,20 @@ export function LanguageProvider({
     return () => window.removeEventListener("storage", onStorage);
   }, []);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    const previousLang = root.getAttribute("lang");
+    const previousDir = root.getAttribute("dir");
+    root.setAttribute("lang", LOCALE_META[locale].htmlLang);
+    root.setAttribute("dir", LOCALE_META[locale].dir);
+    return () => {
+      if (previousLang === null) root.removeAttribute("lang");
+      else root.setAttribute("lang", previousLang);
+      if (previousDir === null) root.removeAttribute("dir");
+      else root.setAttribute("dir", previousDir);
+    };
+  }, [locale]);
+
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
     try {
