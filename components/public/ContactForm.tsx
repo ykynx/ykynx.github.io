@@ -128,7 +128,7 @@ export function ContactForm() {
           disabled={status === "sending"}
         />
         <p className="mt-2 text-end font-mono text-[0.58rem] text-dim">
-          {message.length} / 5000
+          <span dir="ltr">{message.length} / 5000</span>
         </p>
       </div>
 
