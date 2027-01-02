@@ -71,6 +71,7 @@ export function Hero({
     >
       {videoSrc ? (
         <video
+          data-hero-video
           className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover"
           autoPlay
           muted
@@ -81,13 +82,8 @@ export function Hero({
           tabIndex={-1}
           disablePictureInPicture
           ref={(node) => {
-            if (node) node.muted = true;
-          }}
-          onPlay={(event) => {
-            event.currentTarget.muted = true;
-          }}
-          onVolumeChange={(event) => {
-            if (!event.currentTarget.muted) event.currentTarget.muted = true;
+            // The entry intro (AudioExperience) is the only thing allowed to unmute.
+            if (node && !node.dataset.intro) node.muted = true;
           }}
         >
           <source src={videoSrc} />

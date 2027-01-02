@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Pause, Play, SkipForward, Volume2, VolumeX } from "lucide-react";
 import { BrandMark } from "./BrandMark";
@@ -19,6 +20,11 @@ export function AudioExperience({ tracks }: { tracks: string[] }) {
   const [muted, setMuted] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
 
+  // While set, the hero video is playing with its own sound before the songs.
+  const introRef = useRef<HTMLVideoElement | null>(null);
+  const endIntroRef = useRef<(() => void) | null>(null);
+  const pathname = usePathname();
+
   const startTrack = useCallback(
     (index: number) => {
       if (tracks.length === 0) return;
@@ -36,6 +42,51 @@ export function AudioExperience({ tracks }: { tracks: string[] }) {
     },
     [tracks],
   );
+
+  // Leaving the home page removes the video, so move on to the songs.
+  useEffect(() => {
+    endIntroRef.current?.();
+  }, [pathname]);
+
+  const playIntro = (video: HTMLVideoElement) => {
+    const audio = audioRef.current;
+    // Unlock the audio element during the click, so phones let it start later.
+    if (audio && tracks.length > 0) {
+      audio.src = tracks[0];
+      audio.play().catch(() => {});
+      audio.pause();
+    }
+
+    const finish = () => {
+      if (introRef.current !== video) return;
+      introRef.current = null;
+      endIntroRef.current = null;
+      video.removeEventListener("ended", finish);
+      video.removeEventListener("play", onPlay);
+      video.removeEventListener("pause", onPause);
+      delete video.dataset.intro;
+      video.muted = true;
+      video.loop = true;
+      if (video.isConnected) video.play().catch(() => {});
+      setPlaying(false);
+      startTrack(0);
+    };
+    const onPlay = () => setPlaying(true);
+    const onPause = () => {
+      if (!video.ended) setPlaying(false);
+    };
+
+    introRef.current = video;
+    endIntroRef.current = finish;
+    video.dataset.intro = "1";
+    video.loop = false;
+    video.muted = audio?.muted ?? false;
+    video.currentTime = 0;
+    video.addEventListener("ended", finish);
+    video.addEventListener("play", onPlay);
+    video.addEventListener("pause", onPause);
+    video.play().catch(finish);
+  };
 
   useEffect(() => {
     let wasEntered = false;
@@ -70,12 +121,21 @@ export function AudioExperience({ tracks }: { tracks: string[] }) {
     } catch {
       // Ignore unavailable storage; the overlay stays closed for this visit.
     }
-    if (tracks.length > 0) {
+    const video = document.querySelector<HTMLVideoElement>("video[data-hero-video]");
+    if (video) {
+      playIntro(video);
+    } else {
       startTrack(trackIndex);
     }
   };
 
   const togglePlay = () => {
+    const intro = introRef.current;
+    if (intro) {
+      if (intro.paused) intro.play().catch(() => {});
+      else intro.pause();
+      return;
+    }
     const audio = audioRef.current;
     if (!audio || tracks.length === 0) return;
     if (audio.paused) {
@@ -94,10 +154,15 @@ export function AudioExperience({ tracks }: { tracks: string[] }) {
     const audio = audioRef.current;
     if (!audio) return;
     audio.muted = !audio.muted;
+    if (introRef.current) introRef.current.muted = audio.muted;
     setMuted(audio.muted);
   };
 
   const nextTrack = () => {
+    if (introRef.current) {
+      endIntroRef.current?.();
+      return;
+    }
     if (tracks.length === 0) return;
     errorCount.current = 0;
     startTrack(trackIndex + 1);
